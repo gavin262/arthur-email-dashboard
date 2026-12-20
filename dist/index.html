@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Arthur 邮件客户工作看板｜孙楠飞</title>
+  <title>Arthur CRM 与邮件客户工作看板｜孙楠飞</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
@@ -36,7 +36,7 @@
     .title { font-size: 28px; font-weight: 750; letter-spacing: -.02em; }
     .sub { color: var(--muted); margin: 4px 0 0; }
     .meta {
-      min-width: 240px;
+      min-width: 280px;
       text-align: right;
     }
     .chips { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
@@ -92,15 +92,28 @@
     .note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
     .viz {
       display: grid;
-      grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
     .viz h3 { margin: 0 0 10px; font-size: 13px; color: var(--muted); font-weight: 700; }
+    .viz-block {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fbfcfe;
+    }
+    .viz-block.wide { grid-column: 1 / -1; }
+    .priority-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
     .donut-wrap { display: flex; gap: 12px; align-items: center; }
-    .donut { width: 92px; height: 92px; }
-    .legend { display: grid; gap: 8px; }
+    .donut { width: 72px; height: 72px; }
+    .legend { display: flex; gap: 8px; flex-wrap: wrap; }
     .legend button, .bar {
-      width: 100%;
       border: 0;
       background: transparent;
       padding: 0;
@@ -117,16 +130,19 @@
       border-radius: 10px;
       padding: 7px 9px;
       background: #fff;
+      min-width: 92px;
     }
     .legend button.active, .bar.active { outline: 2px solid var(--ink); outline-offset: 1px; }
     .bars { display: grid; gap: 7px; }
     .bar {
       display: grid;
-      grid-template-columns: 88px minmax(0, 1fr) 28px;
+      grid-template-columns: minmax(92px, 38%) minmax(0, 1fr) 42px;
       gap: 8px;
       align-items: center;
       font-size: 12px;
+      width: 100%;
     }
+    .bar span:first-child { overflow-wrap: anywhere; }
     .track {
       height: 8px;
       background: #eef2f7;
@@ -136,6 +152,24 @@
     .track i { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
     .bar.p0 .track i { background: var(--red); }
     .bar.p1 .track i { background: #d08900; }
+    .bar.grade-a .track i { background: #b8860b; }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cover-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+    }
+    .cover-card.active { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .cover-card .value { font-size: 22px; }
     .layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -175,8 +209,9 @@
     th, td { padding: 11px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { font-size: 12px; color: var(--muted); }
     td { font-size: 13px; }
-    td:nth-child(2), td:nth-child(4), td:nth-child(5), td:nth-child(6), td:nth-child(8) { white-space: nowrap; }
+    td.nowrap { white-space: nowrap; }
     .cust { min-width: 190px; }
+    .crmcell { min-width: 180px; }
     th[data-sort] { cursor: pointer; user-select: none; white-space: nowrap; }
     th[data-sort].active { color: var(--ink); }
     .sort-ind { display: inline-block; width: 1em; color: var(--blue); }
@@ -200,11 +235,20 @@
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
+      max-width: 100%;
     }
     .p0 { background: #ffe5e5; color: var(--red); }
     .p1 { background: #fff0d5; color: var(--amber); }
     .stage { background: #eaf1ff; color: var(--blue); }
     .type { background: #eef8f3; color: var(--green); }
+    .crm-type { background: #f3eefe; color: #5b3cc4; }
+    .grade-a { background: #fff4cc; color: #8a5a00; box-shadow: inset 0 0 0 1px #e0b84a; }
+    .grade-b { background: #eaf1ff; color: var(--blue); }
+    .grade-c { background: #f3f4f6; color: #4b5565; }
+    .grade-p { background: #fff7ea; color: var(--amber); }
+    .mail-14 { background: #e7f7ef; color: var(--green); }
+    .mail-90 { background: #eaf1ff; color: var(--blue); }
+    .mail-none { background: #f3f4f6; color: #667085; }
     .due {
       display: inline-flex;
       flex-direction: column;
@@ -221,12 +265,14 @@
       border-radius: 12px;
       padding: 12px;
       background: #fbfcfe;
+      overflow: hidden;
     }
     .mcard.highlight { outline: 2px solid var(--blue); }
     .mhead { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
-    .pills .pill, .pills .due { align-self: center; height: auto; }
-    .mcard p { margin: 6px 0 0; color: #4b5565; font-size: 13px; }
+    .pills .pill, .pills .due, .crm-badges .pill { align-self: center; height: auto; }
+    .crm-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mcard p { margin: 6px 0 0; color: #4b5565; font-size: 13px; overflow-wrap: anywhere; }
     .queue { display: grid; gap: 10px; }
     .item {
       padding: 12px;
@@ -281,6 +327,7 @@
       .viz { grid-template-columns: 1fr; }
       .layout { grid-template-columns: 1fr; }
       aside { grid-template-columns: 1fr; }
+      .cover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 768px) {
       .wrap { padding: 14px 14px 28px; }
@@ -295,6 +342,8 @@
       .cards { display: grid; }
       .count { margin-left: 0; width: 100%; }
       .toolbar input { min-width: 100%; }
+      .bar { grid-template-columns: minmax(84px, 42%) minmax(0, 1fr) 36px; }
+      .pill { white-space: normal; }
     }
   </style>
 </head>
@@ -302,19 +351,20 @@
   <main class="wrap">
     <header class="topbar">
       <div>
-        <div class="title">Arthur 邮件客户工作看板｜孙楠飞</div>
-        <p class="sub">近三个月客户、订单、项目与待办的管理检查</p>
+        <div class="title">Arthur CRM 与邮件客户工作看板｜孙楠飞</div>
+        <p class="sub">以 Twenty CRM 名下客户为底，叠加近三个月 arthur@ 邮件往来的客户跟进检查</p>
       </div>
       <div class="meta">
         <div class="chips">
-          <span class="chip">2026/09/20—12/20</span>
-          <span class="chip">截至 12/18 18:21</span>
+          <span class="chip">Twenty CRM 快照 2026-12-20 11:06 UTC+8</span>
+          <span class="chip">90 天邮件窗口 2026/09/20—12/20</span>
         </div>
         <details class="scope">
           <summary>数据口径与来源</summary>
-          <p>来源：arthur@syrebo.com 收件箱、已发送与客户归档文件夹</p>
-          <p>口径：邮件线程筛查，不等同于唯一客户或已成交订单；已结合截至 12/20 的已确认口径排除非本人归属与已关闭垃圾线索</p>
-          <p>最新证据：2026/12/20</p>
+          <p>CRM 快照：Twenty CRM 实时库只读查询，2026-12-20 11:06（UTC+8）；Arthur 名下公司记录最后更新 2026-12-20 09:21（UTC+8）。当日 08:57 的备份之后没有更新的备份文件</p>
+          <p>邮件窗口：2026/09/20—12/20（UTC+8）</p>
+          <p>来源：Twenty CRM（company / person 表，salesOwner = ARTHUR，未删除记录）＋ arthur@syrebo.com 收件箱、已发送与客户归档文件夹；有效 B 端口径参照 2026-12-20 圣诞 B 端名单（150 家）</p>
+          <p>口径：CRM 公司数为记录数，不等同于唯一客户；邮件往来按联系人邮箱/域名匹配到 CRM 公司，CRM 无邮箱的客户即使有往来也无法匹配；已按截至 12/20 的已确认口径排除非本人归属与已关闭线索</p>
           <p>生成时间：2026-12-20 (UTC+8)</p>
           <p>邮箱最新邮件：2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件</p>
         </details>
@@ -323,45 +373,45 @@
 
     <section class="kpi-grid" aria-label="核心指标">
         <article class="card kpi">
-          <div class="label">窗口邮件</div>
-          <div class="value">324</div>
-          <div class="hint">收件 136｜已发 188</div>
+          <div class="label">CRM 名下公司</div>
+          <div class="value">784</div>
+          <div class="hint">Twenty CRM 负责人 ARTHUR 的未删除公司记录；关联联系人 806 个</div>
         </article>
         <article class="card kpi">
-          <div class="label">业务型记录</div>
-          <div class="value">401</div>
-          <div class="hint">含 info@ 首封抄送与内部转发，不含草稿、广告与系统通知</div>
+          <div class="label">有效 B 端客户</div>
+          <div class="value">150</div>
+          <div class="hint">圣诞 B 端名单 B1 100 + B2 50，均有有效邮箱；CRM 客户类型标为渠道/医疗机构的共 119 家</div>
         </article>
         <article class="card kpi">
-          <div class="label">重点 P0</div>
-          <div class="value">4</div>
-          <div class="hint">会议、进口资料、售后尺码与交期</div>
+          <div class="label">重点 P0/P1 客户</div>
+          <div class="value">29</div>
+          <div class="hint">P0 4｜P1 25；含邮件重点客户与 CRM 高优先级 B 端客户</div>
         </article>
         <article class="card kpi">
-          <div class="label">待闭环线程</div>
-          <div class="value">41</div>
-          <div class="hint">客户曾来信、我方最后发出后未见回音</div>
+          <div class="label">近90天邮件活跃公司</div>
+          <div class="value">83</div>
+          <div class="hint">CRM 名下公司中近90天在 arthur@ 有邮件往来；近14天（12/06—12/20）31 家</div>
         </article>
         <article class="card kpi">
-          <div class="label">最新业务证据</div>
-          <div class="value">36</div>
-          <div class="hint">12/06—12/20 有新往来的客户线程</div>
+          <div class="label">待激活 B 端</div>
+          <div class="value">99</div>
+          <div class="hint">有效 B 端中近90天 arthur@ 无邮件往来（已排除已确认不跟进项）；其中批量导入线索 74 家、既有客户 25 家</div>
         </article>
     </section>
 
     <section class="panel">
       <h2>销售负责人总览</h2>
-      <p class="note">以下为管理用筛查指标；成交概率、金额和截止日期需由负责人回填 CRM 或订单台账确认。</p>
+      <p class="note">以下为 Twenty CRM 与近 90 天邮件窗口的管理筛查指标；成交、金额和截止日期需回源复核。</p>
       <div class="overview-grid">
         <article class="card overview">
-          <div class="label">有效商机</div>
+          <div class="label">CRM 阶段/成交概览</div>
           <div class="value">12</div>
-          <div class="hint">集中在 Ortopedia Ana/Meditouch/MASTER FAR/Idea Medicals/PFMS/Medhelper 等</div>
+          <div class="hint">成交/养护 12｜意向 33｜样品 2｜潜在 539｜暂停 5｜未标注 193；CRM 标记逾期 122 家</div>
         </article>
         <article class="card overview">
-          <div class="label">7天内必须动作</div>
-          <div class="value">4</div>
-          <div class="hint">P0 项目逐条收口</div>
+          <div class="label">窗口邮件</div>
+          <div class="value">324</div>
+          <div class="hint">收件 136｜已发 188</div>
         </article>
         <article class="card overview">
           <div class="label">外发待回收</div>
@@ -369,7 +419,7 @@
           <div class="hint">最后一封为我方发出的客户线程；不能用发送量代替推进</div>
         </article>
         <article class="card overview">
-          <div class="label">老化风险</div>
+          <div class="label">30天+老化风险</div>
           <div class="value">27</div>
           <div class="hint">客户曾来信、超过30天无回音，需回收结果或淘汰</div>
         </article>
@@ -377,26 +427,37 @@
     </section>
 
     <section class="panel">
-      <h2>客户结构一览</h2>
-      <p class="note">按当前 17 条客户明细动态汇总。点击优先级、阶段或地区可直接筛选下方列表。</p>
-      <div class="viz">
-        <div>
-          <h3>优先级</h3>
-          <div class="donut-wrap">
-            <svg class="donut" viewBox="0 0 36 36" aria-hidden="true">
-              <circle cx="18" cy="18" r="15.5" fill="none" stroke="#fff0d5" stroke-width="5"></circle>
-              <circle id="donut-p0" cx="18" cy="18" r="15.5" fill="none" stroke="#c93636" stroke-width="5" stroke-linecap="butt" transform="rotate(-90 18 18)"></circle>
-            </svg>
-            <div class="legend" id="priority-legend"></div>
-          </div>
+      <h2>CRM 客户结构一览</h2>
+      <p class="note">分布条来自 Twenty CRM 名下 784 家公司。点击优先级、CRM 阶段、等级或国家/地区，可筛选下方 29 条重点客户明细。</p>
+      <div class="priority-row">
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="15.5" fill="none" stroke="#fff0d5" stroke-width="5"></circle>
+            <circle id="donut-p0" cx="18" cy="18" r="15.5" fill="none" stroke="#c93636" stroke-width="5" stroke-linecap="butt" transform="rotate(-90 18 18)"></circle>
+          </svg>
+          <div class="legend" id="priority-legend"></div>
         </div>
-        <div>
-          <h3>销售阶段</h3>
+      </div>
+      <div class="viz">
+        <div class="viz-block">
+          <h3>CRM 客户类型分布</h3>
+          <div class="bars" id="type-bars"></div>
+        </div>
+        <div class="viz-block">
+          <h3>CRM 阶段分布</h3>
           <div class="bars" id="stage-bars"></div>
         </div>
-        <div>
-          <h3>地区分布</h3>
+        <div class="viz-block">
+          <h3>CRM 客户等级分布</h3>
+          <div class="bars" id="level-bars"></div>
+        </div>
+        <div class="viz-block">
+          <h3>Top 10 国家/地区分布</h3>
           <div class="bars" id="region-bars"></div>
+        </div>
+        <div class="viz-block wide">
+          <h3>邮箱覆盖与 90 天触达概览</h3>
+          <div class="cover-grid" id="cover-grid"></div>
         </div>
       </div>
     </section>
@@ -405,26 +466,28 @@
       <div>
         <section class="panel" id="customer-panel">
           <h2>客户与项目明细</h2>
-          <p class="note">保留客户、联系人、当前证据、业务类型和下一动作，方便领导检查闭环。</p>
+          <p class="note">29 条重点客户同时展示邮件证据与 CRM 类型、等级、阶段和近 90 天触达状态，方便领导检查闭环。</p>
           <div class="toolbar">
             <button class="active" data-filter="all" type="button">全部</button>
             <button data-filter="P0" type="button">P0</button>
             <button data-filter="P1" type="button">P1</button>
-            <select id="stage" aria-label="按销售阶段筛选"></select>
-            <select id="region" aria-label="按地区筛选"></select>
-            <input id="q" type="search" placeholder="搜索客户、阶段、优先级或内容" aria-label="搜索客户、阶段、优先级或内容">
+            <select id="stage" aria-label="按 CRM 阶段筛选"></select>
+            <select id="level" aria-label="按 CRM 等级筛选"></select>
+            <select id="email" aria-label="按邮件状态筛选"></select>
+            <select id="region" aria-label="按国家筛选"></select>
+            <input id="q" type="search" placeholder="搜索客户、CRM、阶段、邮箱或内容" aria-label="搜索客户、CRM、阶段、邮箱或内容">
             <button id="reset" type="button">清空筛选</button>
             <button id="export" type="button">导出当前筛选 CSV</button>
-            <div class="count" id="count">显示 17 / 17 条</div>
+            <div class="count" id="count">显示 29 / 29 条</div>
           </div>
           <div class="tablewrap">
             <table>
               <thead>
                 <tr>
                   <th data-sort="n">客户/联系人 <span class="sort-ind"></span></th>
-                  <th data-sort="r">地区 <span class="sort-ind"></span></th>
-                  <th data-sort="e">当前邮件证据 <span class="sort-ind"></span></th>
-                  <th data-sort="stage">销售阶段 <span class="sort-ind"></span></th>
+                  <th data-sort="r">国家/地区 <span class="sort-ind"></span></th>
+                  <th data-sort="e">当前证据 <span class="sort-ind"></span></th>
+                  <th data-sort="crm_level">CRM 属性 <span class="sort-ind"></span></th>
                   <th data-sort="s">业务类型 <span class="sort-ind"></span></th>
                   <th data-sort="p">优先级 <span class="sort-ind"></span></th>
                   <th data-sort="a">下一动作 <span class="sort-ind"></span></th>
@@ -441,101 +504,76 @@
         <section class="panel">
           <h2>本周行动队列</h2>
           <div class="queue-tools">
-            <span id="done-count">已勾 0/9</span>
+            <span id="done-count">已勾 0/10</span>
             <button id="reset-done" type="button">重置勾选</button>
           </div>
           <div class="queue" id="queue"></div>
         </section>
         <section class="panel">
           <h2>领导管理与改进要求</h2>
-          <div class="queue">
-          <div class="item">
-            <span class="pill stage">收口</span>
-            <p>窗口内已发 188 封、外部来信 136 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。</p>
-          </div>
-          <div class="item">
-            <span class="pill stage">聚焦</span>
-            <p>12/06—12/20 有新往来的客户线程 36 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等。</p>
-          </div>
-          <div class="item">
-            <span class="pill stage">首封</span>
-            <p>Idea Medicals 与 Lucas Azaro 的 12 月回复中，Arthur 都说明其 info@ 询盘此前被延误；Lucas 一方 12/18 回复“CANCELAR”。首封延误会影响后续转化。</p>
-          </div>
-          <div class="item">
-            <span class="pill stage">证据</span>
-            <p>Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取，结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。</p>
-          </div>
-          <div class="item">
-            <span class="pill stage">老化</span>
-            <p>27 个客户曾来信的线程超过 30 天无回音（如 FRIMED、DMS、UBH、Shimato），需回收结果或标记暂缓。</p>
-          </div>
-          <div class="item">
-            <span class="pill stage">口径</span>
-            <p>PIU、CARE ZONE、Deaam、KIO MED、AELO GRUP 等已按截至 12/20 的已确认口径处理，不列入 Arthur 待办。</p>
-          </div>
-          </div>
+          <div class="queue" id="notes"></div>
         </section>
       </aside>
     </div>
-    <div class="foot">公开 GitHub 看板：包含客户名称、联系人邮箱、订单、物流、售后和项目细节。邮件证据不代表最终成交或完成；财务、CRM、物流和法规结果需回源复核。建议每周更新销售阶段、金额、概率、负责人、下一动作、截止日期和失单原因。数据最新邮件证据截至 2026/12/20，邮箱最新邮件为 2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件。</div>
+    <div class="foot">公开 GitHub 看板：包含客户名称、联系人邮箱、订单、物流、售后和项目细节。CRM 记录与邮件证据不代表最终成交或完成；财务、CRM、物流和法规结果需回源复核。Twenty CRM 快照 2026-12-20 11:06（UTC+8），90 天邮件窗口 2026/09/20—12/20，邮箱最新邮件为 2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件。</div>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const DASH = {
   "meta": {
-    "title": "Arthur 邮件客户工作看板｜孙楠飞",
-    "subtitle": "近三个月客户、订单、项目与待办的管理检查",
+    "title": "Arthur CRM 与邮件客户工作看板｜孙楠飞",
+    "subtitle": "以 Twenty CRM 名下客户为底，叠加近三个月 arthur@ 邮件往来的客户跟进检查",
     "date_range": "2026/09/20—12/20",
-    "latest_evidence_date": "2026/12/20",
-    "source": "arthur@syrebo.com 收件箱、已发送与客户归档文件夹",
-    "scope_note": "口径：邮件线程筛查，不等同于唯一客户或已成交订单；已结合截至 12/20 的已确认口径排除非本人归属与已关闭垃圾线索",
-    "generated_at": "2026-12-20 (UTC+8)",
-    "mailbox_latest_message": "2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件"
+    "crm_snapshot_time": "Twenty CRM 实时库只读查询，2026-12-20 11:06（UTC+8）；Arthur 名下公司记录最后更新 2026-12-20 09:21（UTC+8）。当日 08:57 的备份之后没有更新的备份文件",
+    "mailbox_latest_message": "2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件",
+    "source": "Twenty CRM（company / person 表，salesOwner = ARTHUR，未删除记录）＋ arthur@syrebo.com 收件箱、已发送与客户归档文件夹；有效 B 端口径参照 2026-12-20 圣诞 B 端名单（150 家）",
+    "scope_note": "口径：CRM 公司数为记录数，不等同于唯一客户；邮件往来按联系人邮箱/域名匹配到 CRM 公司，CRM 无邮箱的客户即使有往来也无法匹配；已按截至 12/20 的已确认口径排除非本人归属与已关闭线索",
+    "generated_at": "2026-12-20 (UTC+8)"
   },
   "top_metrics": [
+    {
+      "key": "crm_companies",
+      "label": "CRM 名下公司",
+      "value": "784",
+      "hint": "Twenty CRM 负责人 ARTHUR 的未删除公司记录；关联联系人 806 个"
+    },
+    {
+      "key": "b_end_valid",
+      "label": "有效 B 端客户",
+      "value": "150",
+      "hint": "圣诞 B 端名单 B1 100 + B2 50，均有有效邮箱；CRM 客户类型标为渠道/医疗机构的共 119 家"
+    },
+    {
+      "key": "priority_customers",
+      "label": "重点 P0/P1 客户",
+      "value": "29",
+      "hint": "P0 4｜P1 25；含邮件重点客户与 CRM 高优先级 B 端客户"
+    },
+    {
+      "key": "crm_active_90d",
+      "label": "近90天邮件活跃公司",
+      "value": "83",
+      "hint": "CRM 名下公司中近90天在 arthur@ 有邮件往来；近14天（12/06—12/20）31 家"
+    },
+    {
+      "key": "reactivation_gap",
+      "label": "待激活 B 端",
+      "value": "99",
+      "hint": "有效 B 端中近90天 arthur@ 无邮件往来（已排除已确认不跟进项）；其中批量导入线索 74 家、既有客户 25 家"
+    }
+  ],
+  "overview_metrics": [
+    {
+      "key": "crm_stage_overview",
+      "label": "CRM 阶段/成交概览",
+      "value": "12",
+      "hint": "成交/养护 12｜意向 33｜样品 2｜潜在 539｜暂停 5｜未标注 193；CRM 标记逾期 122 家"
+    },
     {
       "key": "window_emails",
       "label": "窗口邮件",
       "value": "324",
       "hint": "收件 136｜已发 188"
-    },
-    {
-      "key": "business_records",
-      "label": "业务型记录",
-      "value": "401",
-      "hint": "含 info@ 首封抄送与内部转发，不含草稿、广告与系统通知"
-    },
-    {
-      "key": "p0_count",
-      "label": "重点 P0",
-      "value": "4",
-      "hint": "会议、进口资料、售后尺码与交期"
-    },
-    {
-      "key": "open_loop_threads",
-      "label": "待闭环线程",
-      "value": "41",
-      "hint": "客户曾来信、我方最后发出后未见回音"
-    },
-    {
-      "key": "latest_evidence",
-      "label": "最新业务证据",
-      "value": "36",
-      "hint": "12/06—12/20 有新往来的客户线程"
-    }
-  ],
-  "overview_metrics": [
-    {
-      "key": "effective_opportunities",
-      "label": "有效商机",
-      "value": "12",
-      "hint": "集中在 Ortopedia Ana/Meditouch/MASTER FAR/Idea Medicals/PFMS/Medhelper 等"
-    },
-    {
-      "key": "must_act_7d",
-      "label": "7天内必须动作",
-      "value": "4",
-      "hint": "P0 项目逐条收口"
     },
     {
       "key": "outbound_pending_recovery",
@@ -545,11 +583,162 @@
     },
     {
       "key": "aging_risk",
-      "label": "老化风险",
+      "label": "30天+老化风险",
       "value": "27",
       "hint": "客户曾来信、超过30天无回音，需回收结果或淘汰"
     }
   ],
+  "crm_breakdowns": {
+    "by_type": [
+      {
+        "label": "B1 代理商/渠道",
+        "count": 84,
+        "pct": 10.7
+      },
+      {
+        "label": "B2 医院/诊所/康复机构",
+        "count": 35,
+        "pct": 4.5
+      },
+      {
+        "label": "治疗师/KOL",
+        "count": 9,
+        "pct": 1.1
+      },
+      {
+        "label": "C端/个人",
+        "count": 146,
+        "pct": 18.6
+      },
+      {
+        "label": "类型未标注",
+        "count": 510,
+        "pct": 65.1
+      }
+    ],
+    "by_stage": [
+      {
+        "label": "潜在客户",
+        "count": 539,
+        "pct": 68.8
+      },
+      {
+        "label": "意向客户",
+        "count": 33,
+        "pct": 4.2
+      },
+      {
+        "label": "样品阶段",
+        "count": 2,
+        "pct": 0.3
+      },
+      {
+        "label": "成交/养护",
+        "count": 12,
+        "pct": 1.5
+      },
+      {
+        "label": "暂停/放弃",
+        "count": 5,
+        "pct": 0.6
+      },
+      {
+        "label": "阶段未标注",
+        "count": 193,
+        "pct": 24.6
+      }
+    ],
+    "by_level": [
+      {
+        "label": "A 级",
+        "count": 24,
+        "pct": 3.1
+      },
+      {
+        "label": "B 级",
+        "count": 92,
+        "pct": 11.7
+      },
+      {
+        "label": "C 级",
+        "count": 43,
+        "pct": 5.5
+      },
+      {
+        "label": "待评级",
+        "count": 454,
+        "pct": 57.9
+      },
+      {
+        "label": "等级未标注",
+        "count": 171,
+        "pct": 21.8
+      }
+    ],
+    "by_country_top10": [
+      {
+        "label": "巴基斯坦",
+        "count": 142
+      },
+      {
+        "label": "沙特阿拉伯",
+        "count": 66
+      },
+      {
+        "label": "巴西",
+        "count": 63
+      },
+      {
+        "label": "加拿大",
+        "count": 60
+      },
+      {
+        "label": "墨西哥",
+        "count": 39
+      },
+      {
+        "label": "孟加拉国",
+        "count": 36
+      },
+      {
+        "label": "以色列",
+        "count": 29
+      },
+      {
+        "label": "阿根廷",
+        "count": 24
+      },
+      {
+        "label": "哥伦比亚",
+        "count": 23
+      },
+      {
+        "label": "阿曼",
+        "count": 22
+      },
+      {
+        "label": "其他（70 个国家/地区及未标注）",
+        "count": 280
+      }
+    ],
+    "email_coverage": {
+      "with_valid_email": 374,
+      "no_email": 410,
+      "active_90d_companies": 83,
+      "active_14d_companies": 31,
+      "b_end_total": 150,
+      "b_end_active_90d": 49,
+      "b_end_active_14d": 18,
+      "b_end_uncontacted_90d": 99,
+      "b_end_uncontacted_90d_incl_excluded": 101,
+      "b_end_uncontacted_bulk_import_pending": 74,
+      "b_end_uncontacted_existing": 25,
+      "grade_a_total": 24,
+      "grade_a_no_email": 11,
+      "grade_a_active_90d": 4,
+      "crm_overdue": 122
+    }
+  },
   "table_rows": [
     {
       "n": "Ortopedia Ana / Evelyn Martinez · aux.comprasortopediaana@gmail.com",
@@ -561,7 +750,12 @@
       "stage": "合作评估",
       "owner": "孙楠飞",
       "d": "2026-12-22",
-      "prob": "50%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "等级未标注",
+      "crm_stage": "阶段未标注",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 6 封，最近 12/18，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "Meditouch / Avraham Cohen、Moshe Druker · avraham@meditouch.co.il",
@@ -573,7 +767,13 @@
       "stage": "商务/订单",
       "owner": "孙楠飞",
       "d": "2026-12-24",
-      "prob": "50%（待确认）"
+      "crm_type": "CRM 客户类型：类型未标注",
+      "crm_level": "待评级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "GONGHAI",
+      "email_status": "近90天 arthur@ 往来 11 封，最近 12/18，近14天有往来",
+      "source": "邮件重点客户",
+      "crm_note": "CRM 中 MediTouch 记录负责人为公海（GONGHAI），与 Arthur 本人跟进的事实并列展示，未改动"
     },
     {
       "n": "Medhelper / Adrian Turcan · medhelper.md@gmail.com",
@@ -585,7 +785,12 @@
       "stage": "商务/订单",
       "owner": "孙楠飞",
       "d": "2026-12-24",
-      "prob": "50%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "成交/养护",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 17 封，最近 12/8，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "PFMS / Dorota Kopińska · dk@pfms.com.pl",
@@ -597,7 +802,12 @@
       "stage": "需求/报价",
       "owner": "孙楠飞",
       "d": "2026-12-24",
-      "prob": "50%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "意向客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 16 封，最近 12/3",
+      "source": "邮件重点客户"
     },
     {
       "n": "Moovartes / Sophie Petit · sophie@moovartes.com",
@@ -609,7 +819,12 @@
       "stage": "商务/订单",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "50%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：类型未标注",
+      "crm_level": "A 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 12 封，最近 12/15，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "MASTER FAR SRL / Bárbara Bustamante · bbustamante@masterfar.com.ar",
@@ -621,7 +836,12 @@
       "stage": "合作评估",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：类型未标注",
+      "crm_level": "C 级",
+      "crm_stage": "阶段未标注",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 5 封，最近 12/10，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "Idea Medicals / Muhammad Khalil · khalil@ideamedicals.com",
@@ -633,7 +853,12 @@
       "stage": "合作评估",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：类型未标注",
+      "crm_level": "等级未标注",
+      "crm_stage": "阶段未标注",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 4 封，最近 12/16，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "Golden Globe International / Bishwa Shakya · shakya.bishwa@gmail.com",
@@ -645,7 +870,12 @@
       "stage": "合作评估",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：类型未标注",
+      "crm_level": "C 级",
+      "crm_stage": "阶段未标注",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 4 封，最近 12/14，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "IME SAS / Equipo de Compras · proveedores@i-me.com.co",
@@ -657,7 +887,12 @@
       "stage": "合作评估",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 12 封，最近 12/11，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "Sheila · sheilavieira251979@gmail.com",
@@ -669,7 +904,12 @@
       "stage": "线索/需求",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "CRM 客户类型：C端/个人",
+      "crm_level": "C 级",
+      "crm_stage": "阶段未标注",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 2 封，最近 12/15，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "cielo · cielo_gvl04@hotmail.com",
@@ -681,7 +921,12 @@
       "stage": "线索/需求",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "CRM 客户类型：类型未标注",
+      "crm_level": "等级未标注",
+      "crm_stage": "阶段未标注",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 2 封，最近 12/17，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "greatkhanadan · greatkhanadan@gmail.com",
@@ -693,7 +938,12 @@
       "stage": "线索/需求",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "CRM 客户类型：类型未标注",
+      "crm_level": "等级未标注",
+      "crm_stage": "阶段未标注",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 2 封，最近 12/17，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "Guillermo S. Paez · guillermosilvapaez@gmail.com",
@@ -705,7 +955,12 @@
       "stage": "售后",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "CRM 客户类型：C端/个人",
+      "crm_level": "待评级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 2 封，最近 12/11，近14天有往来",
+      "source": "邮件重点客户"
     },
     {
       "n": "Maria Melnikova · maryraspopova@gmail.com",
@@ -717,19 +972,13 @@
       "stage": "售后",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "Scoop / Ebrahim Mousa · technical@scoop-ksa.com",
-      "r": "沙特",
-      "e": "12/11 Arthur 确认在无法按对方要求定制的前提下是否仍来访；12/14 客户表示仍有兴趣、周五见面；12/18 客户已到上海，Arthur 回复改用 WhatsApp 沟通",
-      "s": "来访/OEM",
-      "p": "P1",
-      "a": "定制需求无法满足；来访后续以 Arthur 与客户的沟通结果为准。",
-      "stage": "合作评估",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "CRM 客户类型：C端/个人",
+      "crm_level": "待评级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "RACHEL",
+      "email_status": "近90天 arthur@ 往来 4 封，最近 12/11，近14天有往来",
+      "source": "邮件重点客户",
+      "crm_note": "CRM 中该联系人记录负责人为 Rachel"
     },
     {
       "n": "FRIMED / Karen Fried · karen.fried@frimed.cl",
@@ -737,11 +986,16 @@
       "e": "10/22—10/28 经销合作多轮往来（含线上会议）；之后窗口内无新邮件",
       "s": "经销/渠道",
       "p": "P1",
-      "a": "回收会议后的采购意向，或标记暂缓。",
+      "a": "CRM 跟进表 12/02：仍在评估市场，无新订单。首日圣诞问候草稿已存 arthur@ 草稿箱（未发送），是否发送由 Arthur 决定。",
       "stage": "合作评估",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 15 封，最近 10/28",
+      "source": "邮件重点客户"
     },
     {
       "n": "DMS Qatar · info@dmsqa.com",
@@ -749,11 +1003,289 @@
       "e": "9/22—9/24 AL NOOR 项目需求多轮往来，9/24 Arthur 最后回复；之后窗口内无新邮件",
       "s": "项目/报价",
       "p": "P1",
-      "a": "确认 AL NOOR 项目是否仍在推进，或标记暂缓。",
+      "a": "CRM 备注：先不联系，待确认是否与 Fiona/刘利文 重叠；之后再定是否回收 AL NOOR 项目结果。",
       "stage": "线索/需求",
       "owner": "孙楠飞",
       "d": "2026-12-31",
-      "prob": "20%（待确认）"
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "意向客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 4 封，最近 9/24",
+      "source": "邮件重点客户"
+    },
+    {
+      "n": "Fiamma / Julia Sirera（阿根廷康复诊所渠道） · CRM 客户",
+      "r": "阿根廷",
+      "e": "CRM 跟进表 12/02：11/24 记录准备下单 10 台 EW02 和 3 台 03E，正在确认货代报价；准备下单不等于已成交",
+      "s": "经销/准备下单",
+      "p": "P1",
+      "a": "CRM 联系渠道为 WhatsApp，近90天 arthur@ 无邮件往来；CRM 下次联系截止 12/08 已逾期。由 Arthur 按 WhatsApp 跟进下单进展。",
+      "stage": "意向客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "意向客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 无邮件往来（CRM 联系渠道：WhatsApp）",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "WhatsApp",
+      "crm_last_effective_contact": "2026-11-24",
+      "crm_next_contact_due": "2026-12-08",
+      "crm_overdue": "是，逾期 12 天"
+    },
+    {
+      "n": "Erla（美国经销商，主做洪都拉斯与萨尔瓦多） · CRM 客户",
+      "r": "美国",
+      "e": "CRM 跟进表 12/02：11/24 记录准备下单 5 台 E12，还在核实尺寸；准备下单不等于已成交",
+      "s": "经销/准备下单",
+      "p": "P1",
+      "a": "CRM 联系渠道为 WhatsApp，近90天 arthur@ 无邮件往来；CRM 下次联系截止 12/08 已逾期。由 Arthur 按 WhatsApp 跟进。",
+      "stage": "意向客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "意向客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 无邮件往来（CRM 联系渠道：WhatsApp）",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "WhatsApp",
+      "crm_last_effective_contact": "2026-11-24",
+      "crm_next_contact_due": "2026-12-08",
+      "crm_overdue": "是，逾期 12 天"
+    },
+    {
+      "n": "Ana（巴西及澳洲市场） · CRM 客户",
+      "r": "巴西",
+      "e": "CRM 记录：11/25 到上海参展并到公司面谈，购买了足托、C10 和臂托等样品/配件；买样品不等于成交",
+      "s": "样品/渠道",
+      "p": "P1",
+      "a": "CRM 阶段为样品，联系渠道 WhatsApp，近90天 arthur@ 无邮件往来；CRM 下次联系截止 12/09 已逾期。",
+      "stage": "样品阶段",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "样品阶段",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 无邮件往来（CRM 联系渠道：WhatsApp）",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "WhatsApp",
+      "crm_last_effective_contact": "2026-11-25",
+      "crm_next_contact_due": "2026-12-09",
+      "crm_overdue": "是，逾期 11 天"
+    },
+    {
+      "n": "Global Health BD · CRM 客户",
+      "r": "孟加拉国",
+      "e": "CRM 最新进度：希望整套配置一家理疗诊所（Full set up one physi clinic）；CRM 最后有效联系 08/28",
+      "s": "项目/整套诊所",
+      "p": "P1",
+      "a": "CRM A 级、意向客户，下次联系截止 09/04 已逾期；近90天 arthur@ 无邮件往来。",
+      "stage": "意向客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "B2（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "A 级",
+      "crm_stage": "意向客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 无邮件往来",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-08-28",
+      "crm_next_contact_due": "2026-09-04",
+      "crm_overdue": "是，逾期 107 天"
+    },
+    {
+      "n": "Connie / AA Alive Sdn Bhd · CRM 客户",
+      "r": "马来西亚",
+      "e": "CRM 进度 08/27：准备开始带量采购，正在沟通售后保修条款；CRM 联系人无邮箱",
+      "s": "经销/带量采购",
+      "p": "P1",
+      "a": "CRM A 级，下次联系截止 09/03 已逾期；CRM 无邮箱，近90天 arthur@ 无邮件往来。",
+      "stage": "潜在客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "CRM 客户类型：类型未标注",
+      "crm_level": "A 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 无邮件往来",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-08-27",
+      "crm_next_contact_due": "2026-09-03",
+      "crm_overdue": "是，逾期 108 天"
+    },
+    {
+      "n": "CIS Medical / OHMAR · CRM 客户",
+      "r": "秘鲁",
+      "e": "CRM 进度 07/21：因秘鲁政府换届，注册进度会延迟；首日圣诞问候草稿已存 arthur@ 草稿箱（未发送）",
+      "s": "经销/注册",
+      "p": "P1",
+      "a": "CRM A 级，下次联系截止 07/28 已逾期；近90天 arthur@ 无邮件往来。",
+      "stage": "潜在客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "A 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 无邮件往来",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-07-21",
+      "crm_next_contact_due": "2026-07-28",
+      "crm_overdue": "是，逾期 145 天"
+    },
+    {
+      "n": "LLC Mediluck / Anastasiia · CRM 客户",
+      "r": "乌克兰",
+      "e": "CRM 进度 07/21：无回复；CRM 联系人无邮箱",
+      "s": "经销/渠道",
+      "p": "P1",
+      "a": "CRM A 级、意向客户，下次联系截止 07/28 已逾期；近90天 arthur@ 无邮件往来。",
+      "stage": "意向客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "A 级",
+      "crm_stage": "意向客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 无邮件往来",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-07-21",
+      "crm_next_contact_due": "2026-07-28",
+      "crm_overdue": "是，逾期 145 天"
+    },
+    {
+      "n": "Casa Almaraz · CRM 客户",
+      "r": "墨西哥",
+      "e": "CRM 进度 09/15：演示机时间待定；CRM 联系人无邮箱",
+      "s": "经销/演示机",
+      "p": "P1",
+      "a": "CRM A 级，下次联系截止 09/22 已逾期；近90天 arthur@ 无邮件往来。",
+      "stage": "潜在客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "A 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 无邮件往来",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-09-15",
+      "crm_next_contact_due": "2026-09-22",
+      "crm_overdue": "是，逾期 89 天"
+    },
+    {
+      "n": "Medexcom-Teh · CRM 客户",
+      "r": "摩尔多瓦",
+      "e": "CRM 进度：09/04 已发价目与 CE/MDR，对方回复保持联系；10/28 邮件中客户称仍在为其计划 2027 末/2028 初开业的康复诊所遴选设备；首日圣诞问候草稿已存草稿箱（未发送）",
+      "s": "经销/渠道",
+      "p": "P1",
+      "a": "CRM A 级，下次联系截止 09/11 已逾期；近90天 arthur@ 最近往来 10/28。",
+      "stage": "潜在客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "A 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 3 封，最近 10/28",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-09-04",
+      "crm_next_contact_due": "2026-09-11",
+      "crm_overdue": "是，逾期 100 天"
+    },
+    {
+      "n": "JKR International LLC · CRM 客户",
+      "r": "阿联酋（迪拜）",
+      "e": "11/06 客户询 SY-HR06E 与 SY-HRE12E 库存，Arthur 当日回复；首日圣诞问候草稿已存草稿箱（未发送）。CRM 备注：地区规则上阿联酋属 Fiona，但客户自 2026-06 由 Arthur 跟进（待核实归属）",
+      "s": "经销/询价",
+      "p": "P1",
+      "a": "CRM A 级，下次联系截止 11/13 已逾期；近90天 arthur@ 最近往来 11/06。",
+      "stage": "潜在客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "A 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 2 封，最近 11/6",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-11-06",
+      "crm_next_contact_due": "2026-11-13",
+      "crm_overdue": "是，逾期 37 天"
+    },
+    {
+      "n": "Beamed Trading · CRM 客户",
+      "r": "约旦",
+      "e": "CRM：意向客户；10/29 客户回复已收到目录与报价、将与团队讨论，11/01 Arthur 回复请其告知进展，其后无回信；首日圣诞问候草稿已存草稿箱（未发送）",
+      "s": "经销/项目",
+      "p": "P1",
+      "a": "CRM 下次联系截止 11/27 已逾期，CRM 标记待客户回复。",
+      "stage": "意向客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "意向客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 6 封，最近 11/1",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-11-13",
+      "crm_next_contact_due": "2026-11-27",
+      "crm_overdue": "是，逾期 23 天"
+    },
+    {
+      "n": "Bio Materiales S.A. · CRM 客户",
+      "r": "巴拿马",
+      "e": "11/16—11/20 就巴拿马战略合作与注册往来；11/20 Arthur 提供客户所选两款的资料与演示视频，待对方审阅；首日圣诞问候草稿已存草稿箱（未发送）",
+      "s": "经销/注册",
+      "p": "P1",
+      "a": "CRM 下次联系截止 12/04 已逾期；近90天 arthur@ 最近往来 11/20。",
+      "stage": "潜在客户",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "潜在客户",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 6 封，最近 11/20",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-11-20",
+      "crm_next_contact_due": "2026-12-04",
+      "crm_overdue": "是，逾期 16 天"
+    },
+    {
+      "n": "Nayel Medical / Mohammed Shanus · CRM 客户",
+      "r": "阿联酋（迪拜）",
+      "e": "CRM 阶段为成交/养护；REHACARE 购买 2 台 E12 样机；首日圣诞问候草稿已存草稿箱（未发送）",
+      "s": "成交/养护",
+      "p": "P1",
+      "a": "CRM 下次联系截止 12/07 已逾期，CRM 标记待客户回复。",
+      "stage": "成交/养护",
+      "owner": "孙楠飞",
+      "d": "",
+      "crm_type": "B1（圣诞 B 端名单）｜CRM 客户类型：B1 代理商/渠道",
+      "crm_level": "B 级",
+      "crm_stage": "成交/养护",
+      "crm_owner": "ARTHUR",
+      "email_status": "近90天 arthur@ 往来 3 封，最近 10/10",
+      "source": "CRM 高优先级 B 端客户",
+      "crm_channel": "邮件",
+      "crm_last_effective_contact": "2026-10-23",
+      "crm_next_contact_due": "2026-12-07",
+      "crm_overdue": "是，逾期 13 天"
     }
   ],
   "action_queue": [
@@ -761,114 +1293,140 @@
       "title": "Ortopedia Ana · 墨西哥",
       "priority": "P0",
       "style": "risk",
-      "summary": "12/18 已确认 12/22（周二）北京时间 9:00 线上会议。",
-      "next": "会前准备助行外骨骼演示；会后记录型号、数量与下一步。"
+      "summary": "12/18 已确认 12/22（周二）北京时间 9:00 线上会议；CRM 阶段与等级尚未标注，CRM 进度仍停留在“会议尚未约定”。",
+      "next": "会前准备助行外骨骼演示；会后记录型号、数量与下一步，并同步更新 CRM 阶段。",
+      "crm": "CHANNEL｜阶段未标注｜等级未标注"
     },
     {
       "title": "Meditouch · 以色列",
       "priority": "P0",
       "style": "feasible",
-      "summary": "12/17 客户要求按 SKU 提供 PI、装箱单、IEC 证书、说明书、CE/FDA、EUDAMED；12/18 Arthur 回复将尽快准备。Arthur 本人跟进。",
-      "next": "以 Arthur 的准备进度为准。"
+      "summary": "12/17 客户要求按 SKU 提供 PI、装箱单、IEC 证书、说明书、CE/FDA、EUDAMED；12/18 Arthur 回复将尽快准备。Arthur 本人跟进中。",
+      "next": "以 Arthur 的准备进度为准。",
+      "crm": "CRM 记录负责人为公海｜潜在客户｜待评级"
     },
     {
       "title": "Medhelper · 摩尔多瓦",
       "priority": "P0",
       "style": "risk",
-      "summary": "备用康复手套 M/L 尺码争议，12/08 Arthur 说明 M/L 在 1—4 号箱后，邮件中未见客户回复。",
-      "next": "确认客户是否核对 1—4 号箱，必要时定补发方案。"
+      "summary": "备用康复手套 M/L 尺码争议，12/08 Arthur 说明 M/L 在 1—4 号箱后，邮件中未见客户回复。CRM 阶段为成交/养护。",
+      "next": "确认客户是否核对 1—4 号箱，必要时定补发方案；圣诞问候草稿是否发送由 Arthur 决定。",
+      "crm": "B1｜成交/养护｜B 级"
     },
     {
       "title": "PFMS · 波兰/乌克兰",
       "priority": "P0",
       "style": "risk",
-      "summary": "12/03 询问 12/28 前能否交货及直发乌克兰；最后回复正文未能读取，之后无新邮件。",
-      "next": "核对 12/03 回复内容，确认交期与发货状态。"
+      "summary": "12/03 询问 12/28 前能否交货及直发乌克兰；最后回复正文未能读取，之后无新邮件。CRM 下次联系截止 12/17 已逾期。",
+      "next": "核对 12/03 回复内容，确认交期与发货状态。",
+      "crm": "B1｜意向客户｜B 级"
     },
     {
       "title": "Moovartes · 比利时",
       "priority": "P1",
       "style": "feasible",
-      "summary": "12/15 客户问 E12E 与 C10 手套是否相同；Arthur 当日已回复。",
-      "next": "核对回复内容，等待下单。"
+      "summary": "12/15 客户问 E12E 与 C10 手套是否相同；Arthur 当日已回复。CRM A 级，下次联系截止 12/22。",
+      "next": "核对回复内容，等待下单。",
+      "crm": "B1（圣诞名单）｜潜在客户｜A 级"
     },
     {
       "title": "MASTER FAR · 阿根廷",
       "priority": "P1",
       "style": "feasible",
       "summary": "12/10 已附价目表逐项回复独家、ANMAT 等问题。",
-      "next": "等待客户反馈。"
+      "next": "等待客户反馈。",
+      "crm": "B1（圣诞名单）｜阶段未标注｜C 级"
     },
     {
       "title": "Idea Medicals · 巴基斯坦",
       "priority": "P1",
       "style": "feasible",
       "summary": "原招标已截止；12/16 已发目录与证书，客户另有康复项目。",
-      "next": "等待客户选定型号。"
+      "next": "等待客户选定型号。",
+      "crm": "B1（圣诞名单）｜阶段未标注｜等级未标注"
     },
     {
       "title": "尼泊尔 Golden Globe",
       "priority": "P1",
       "style": "feasible",
       "summary": "12/14 已回复独家条件与注册问题。",
-      "next": "等待客户回复首选型号与注册要求。"
+      "next": "等待客户回复首选型号与注册要求。",
+      "crm": "B1（圣诞名单）｜阶段未标注｜C 级"
     },
     {
-      "title": "售后：Guillermo、Maria",
+      "title": "CRM 准备下单客户 · Fiamma、Erla",
+      "priority": "P1",
+      "style": "risk",
+      "summary": "CRM 跟进表 12/02：Fiamma 11/24 准备下单 10 台 EW02 + 3 台 03E，Erla 11/24 准备下单 5 台 E12；两家均走 WhatsApp，近90天 arthur@ 无邮件往来，CRM 下次联系截止 12/08 已逾期。",
+      "next": "由 Arthur 按 WhatsApp 跟进下单进展。",
+      "crm": "意向客户｜B 级｜WhatsApp"
+    },
+    {
+      "title": "CRM 待激活 B 端",
       "priority": "P1",
       "style": "feasible",
-      "summary": "12/11 已分别回复，请客户提供订单信息或购买时间。",
-      "next": "等待客户信息后核查。"
+      "summary": "有效 B 端 150 家中，99 家近90天 arthur@ 无邮件往来（已排除已确认不跟进项）：批量导入线索 74 家待确认是否纳入，既有客户 25 家。首日 20 封圣诞问候草稿已存 arthur@ 草稿箱，尚未发送。",
+      "next": "草稿由 Arthur 抽检后自行发送；批量导入线索留待第 2 批确认。",
+      "crm": "有效 B 端 150｜近90天活跃 49"
     }
   ],
   "management_notes": [
     {
-      "tag": "收口",
-      "text": "窗口内已发 188 封、外部来信 136 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。"
+      "tag": "CRM 底盘",
+      "text": "Arthur 名下 CRM 公司 784 家、关联联系人 806 个；其中有有效邮箱 374 家、无邮箱 410 家。CRM 客户类型未标注 510 家（65.1%），等级为待评级或未标注 625 家。"
     },
     {
-      "tag": "聚焦",
-      "text": "12/06—12/20 有新往来的客户线程 36 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等。"
+      "tag": "B 端",
+      "text": "有效 B 端 150 家（B1 100 + B2 50）中，近90天 arthur@ 有往来 49 家、近14天 18 家；99 家近90天无邮件往来，其中 74 家为待确认是否纳入的批量导入线索。"
     },
     {
-      "tag": "首封",
-      "text": "Idea Medicals 与 Lucas Azaro 的 12 月回复中，Arthur 都说明其 info@ 询盘此前被延误；Lucas 一方 12/18 回复“CANCELAR”。首封延误会影响后续转化。"
+      "tag": "A 级",
+      "text": "CRM A 级客户 24 家，其中 11 家在 CRM 中没有邮箱，近90天有 arthur@ 往来的只有 4 家；Global Health BD、OHMAR、Mediluck、Casa Almaraz、Connie 等 A 级客户的下次联系截止日已逾期。"
     },
     {
-      "tag": "证据",
-      "text": "Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取，结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。"
+      "tag": "WhatsApp",
+      "text": "CRM 联系渠道标为 WhatsApp 的公司有 308 家。Fiamma、Erla、Ana 等准备下单或样品阶段客户走 WhatsApp，邮件看板上显示为“无邮件往来”，不代表没有跟进。"
     },
     {
-      "tag": "老化",
-      "text": "27 个客户曾来信的线程超过 30 天无回音（如 FRIMED、DMS、UBH、Shimato），需回收结果或标记暂缓。"
+      "tag": "邮件",
+      "text": "窗口邮件 324 封（收 136 / 发 188）；外发待回收 99 个线程，30 天以上老化 27 个。近90天邮件匹配到的 CRM 公司中，Meditouch 在 CRM 里负责人是公海，Maria Melnikova 的记录负责人是 Rachel。"
     },
     {
       "tag": "口径",
-      "text": "PIU、CARE ZONE、Deaam、KIO MED、AELO GRUP 等已按截至 12/20 的已确认口径处理，不列入 Arthur 待办。"
+      "text": "CARE ZONE、Deaam、KIO MED、PIU、AELO GRUP、Mednova、diver.anahi.60、Nicolás Estrada、Lucas Azaro、Scoop、Istok Audio 已按已确认口径排除，不列入 Arthur 待办；Meditouch 只展示事实状态，Arthur 本人跟进中。"
     }
   ]
 };
     const data = DASH.table_rows;
     const queueData = DASH.action_queue;
+    const notesData = DASH.management_notes;
+    const breakdowns = DASH.crm_breakdowns;
     const AS_OF = "2026-12-20";
-    const DONE_KEY = "arthur_dash_20261220_done";
+    const DONE_KEY = "arthur_dash_crm_20261220_done";
+    const TOP10 = breakdowns.by_country_top10.map((item) => item.label).filter((label) => !label.startsWith("其他"));
     const rowsEl = document.querySelector("#rows");
     const cardsEl = document.querySelector("#cards");
     const search = document.querySelector("#q");
     const stageSelect = document.querySelector("#stage");
+    const levelSelect = document.querySelector("#level");
+    const emailSelect = document.querySelector("#email");
     const regionSelect = document.querySelector("#region");
     const countEl = document.querySelector("#count");
     const toastEl = document.querySelector("#toast");
     let priority = "all";
     let stage = "all";
+    let level = "all";
+    let emailStatus = "all";
     let region = "all";
+    let typeFilter = "all";
+    let coverFilter = "all";
     let sortKey = "";
     let sortDir = 1;
     let highlight = "";
     let toastTimer = 0;
 
     function esc(value) {
-      return String(value).replace(/[&<>"']/g, (ch) => ({
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
@@ -879,10 +1437,56 @@
 
     function splitName(full) {
       const parts = String(full).split(" · ");
+      const last = parts[parts.length - 1] || "";
+      const email = last.includes("@") ? last : "";
       return {
-        name: parts[0] || full,
-        email: parts[1] || ""
+        name: email ? parts.slice(0, -1).join(" · ") : full,
+        email
       };
+    }
+
+    function shortType(value) {
+      const text = String(value || "");
+      if (text.includes("B2")) return "B2";
+      if (text.includes("B1")) return "B1";
+      if (text.includes("C端")) return "C端/个人";
+      if (text.includes("治疗师")) return "治疗师/KOL";
+      if (text.includes("未标注")) return "类型未标注";
+      return text || "类型未标注";
+    }
+
+    function typeBucket(value) {
+      const short = shortType(value);
+      if (short === "B1") return "B1 代理商/渠道";
+      if (short === "B2") return "B2 医院/诊所/康复机构";
+      return short;
+    }
+
+    function emailBucket(status) {
+      const text = String(status || "");
+      if (text.includes("近14天")) return "近14天活跃";
+      if (text.includes("无邮件往来")) return "仅CRM无近90天邮件";
+      if (text.includes("往来")) return "近90天有往来";
+      return text;
+    }
+
+    function emailClass(bucket) {
+      if (bucket === "近14天活跃") return "mail-14";
+      if (bucket === "近90天有往来") return "mail-90";
+      return "mail-none";
+    }
+
+    function levelClass(value) {
+      if (value === "A 级") return "grade-a";
+      if (value === "B 级") return "grade-b";
+      if (value === "C 级") return "grade-c";
+      return "grade-p";
+    }
+
+    function countryKey(regionName) {
+      const text = String(regionName || "");
+      const hit = TOP10.find((label) => text.includes(label) || label.includes(text));
+      return hit || text;
     }
 
     function daysUntil(dateStr) {
@@ -891,31 +1495,65 @@
       return Math.round((end - start) / 86400000);
     }
 
-    function dueBadge(dateStr) {
+    function dueBadge(row) {
+      const dateStr = row.d || row.crm_next_contact_due || "";
+      if (!dateStr) return `<span class="due due-later">未设截止</span>`;
       const days = daysUntil(dateStr);
       const short = dateStr.slice(5).replace("-", "/");
       let cls = "due-later";
-      if (days <= 2) cls = "due-urgent";
+      if (days < 0 || days <= 2) cls = "due-urgent";
       else if (days <= 4) cls = "due-soon";
-      const label = days === 0 ? "今天" : days + "天后";
-      return `<span class="due ${cls}">${esc(short)}<small>${esc(label)}</small></span>`;
+      const label = days < 0 ? "已逾期" : days === 0 ? "今天" : days + "天后";
+      const source = row.d ? "" : "<small>CRM</small>";
+      return `<span class="due ${cls}">${esc(short)}<small>${esc(label)}</small>${source}</span>`;
+    }
+
+    function crmBadges(row) {
+      const bucket = emailBucket(row.email_status);
+      return `<div class="crm-badges">
+        <span class="pill crm-type" title="${esc(row.crm_type)}">${esc(shortType(row.crm_type))}</span>
+        <span class="pill ${levelClass(row.crm_level)}">${esc(row.crm_level)}</span>
+        <span class="pill stage">${esc(row.crm_stage)}</span>
+        <span class="pill ${emailClass(bucket)}" title="${esc(row.email_status)}">${esc(bucket)}</span>
+      </div>`;
     }
 
     function hay(row) {
-      return [row.n, row.r, row.e, row.s, row.p, row.a, row.stage, row.owner, row.d, row.prob].join(" ").toLowerCase();
+      return [row.n, row.r, row.e, row.s, row.p, row.a, row.stage, row.owner, row.d, row.crm_type, row.crm_level, row.crm_stage, row.crm_owner, row.email_status, row.source, row.crm_note, row.crm_channel, emailBucket(row.email_status), shortType(row.crm_type)].join(" ").toLowerCase();
+    }
+
+    function regionMatch(row) {
+      if (region === "all") return true;
+      if (region.startsWith("其他")) return !TOP10.some((label) => String(row.r).includes(label));
+      return String(row.r).includes(region) || region.includes(row.r);
+    }
+
+    function coverMatch(row) {
+      const bucket = emailBucket(row.email_status);
+      if (coverFilter === "all") return true;
+      if (coverFilter === "active90") return bucket === "近14天活跃" || bucket === "近90天有往来";
+      if (coverFilter === "active14") return bucket === "近14天活跃";
+      if (coverFilter === "gap") return bucket === "仅CRM无近90天邮件";
+      return true;
     }
 
     function visible() {
       const q = (search.value || "").trim().toLowerCase();
       let list = data.filter((row) => {
         const priorityOk = priority === "all" || row.p === priority;
-        const stageOk = stage === "all" || row.stage === stage;
-        const regionOk = region === "all" || row.r === region;
+        const stageOk = stage === "all" || row.crm_stage === stage;
+        const levelOk = level === "all" || row.crm_level === level;
+        const emailOk = emailStatus === "all" || emailBucket(row.email_status) === emailStatus;
+        const typeOk = typeFilter === "all" || typeBucket(row.crm_type) === typeFilter;
         const textOk = !q || hay(row).includes(q);
-        return priorityOk && stageOk && regionOk && textOk;
+        return priorityOk && stageOk && levelOk && emailOk && typeOk && regionMatch(row) && coverMatch(row) && textOk;
       });
       if (sortKey) {
-        list = [...list].sort((a, b) => String(a[sortKey]).localeCompare(String(b[sortKey]), "zh") * sortDir);
+        list = [...list].sort((a, b) => {
+          const av = sortKey === "d" ? (a.d || a.crm_next_contact_due || "") : a[sortKey];
+          const bv = sortKey === "d" ? (b.d || b.crm_next_contact_due || "") : b[sortKey];
+          return String(av).localeCompare(String(bv), "zh") * sortDir;
+        });
       }
       return list;
     }
@@ -934,15 +1572,16 @@
       rowsEl.innerHTML = list.map((row) => {
         const person = splitName(row.n);
         const mark = highlight && row.n.includes(highlight) ? " highlight" : "";
+        const note = row.crm_note ? `<br><small>${esc(row.crm_note)}</small>` : "";
         return `<tr class="${mark}" data-name="${esc(person.name)}">
-          <td class="cust"><strong>${esc(person.name)}</strong><small>${esc(person.email)}</small>${copyButton(person.email)}</td>
-          <td>${esc(row.r)}</td>
+          <td class="cust"><strong>${esc(person.name)}</strong><small>${esc(person.email || "CRM 客户")}</small>${copyButton(person.email)}</td>
+          <td class="nowrap">${esc(row.r)}</td>
           <td>${esc(row.e)}</td>
-          <td><span class="pill stage">${esc(row.stage)}</span></td>
+          <td class="crmcell">${crmBadges(row)}${note}</td>
           <td><span class="pill type">${esc(row.s)}</span></td>
-          <td><span class="pill ${esc(row.p).toLowerCase()}">${esc(row.p)}</span></td>
-          <td>${esc(row.a)}<br><small>${esc(row.owner)} · ${esc(row.prob)}</small></td>
-          <td>${dueBadge(row.d)}</td>
+          <td class="nowrap"><span class="pill ${esc(row.p).toLowerCase()}">${esc(row.p)}</span></td>
+          <td>${esc(row.a)}<br><small>${esc(row.owner)}${row.crm_owner ? " · CRM " + esc(row.crm_owner) : ""}</small></td>
+          <td class="nowrap">${dueBadge(row)}</td>
         </tr>`;
       }).join("");
       cardsEl.innerHTML = list.map((row) => {
@@ -952,13 +1591,14 @@
           <div class="mhead"><strong>${esc(person.name)}</strong><span class="pill ${esc(row.p).toLowerCase()}">${esc(row.p)}</span></div>
           <div class="pills">
             <span class="pill stage">${esc(row.r)}</span>
-            <span class="pill stage">${esc(row.stage)}</span>
             <span class="pill type">${esc(row.s)}</span>
-            ${dueBadge(row.d)}
+            ${dueBadge(row)}
           </div>
+          ${crmBadges(row)}
           <p>${esc(row.e)}</p>
           <p><strong>下一动作：</strong>${esc(row.a)}</p>
-          <p><small>${esc(person.email)} · ${esc(row.owner)} · ${esc(row.prob)}</small></p>
+          <p><small>${esc(person.email || "CRM 客户")} · ${esc(row.owner)}${row.crm_owner ? " · CRM " + esc(row.crm_owner) : ""}</small></p>
+          ${row.crm_note ? `<p><small>${esc(row.crm_note)}</small></p>` : ""}
           ${copyButton(person.email)}
         </article>`;
       }).join("");
@@ -993,16 +1633,32 @@
       document.querySelectorAll("[data-priority-bar]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.priorityBar === priority);
       });
+      document.querySelectorAll("[data-level-bar]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.levelBar === level);
+      });
+      document.querySelectorAll("[data-type-bar]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.typeBar === typeFilter);
+      });
+      document.querySelectorAll("[data-cover]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.cover === coverFilter);
+      });
     }
 
     function fillSelect(select, allLabel, values) {
       select.innerHTML = `<option value="all">${allLabel}</option>` + values.map((value) => `<option value="${esc(value)}">${esc(value)}</option>`).join("");
     }
 
-    function countBy(key) {
-      const map = new Map();
-      data.forEach((row) => map.set(row[key], (map.get(row[key]) || 0) + 1));
-      return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh"));
+    function renderBars(target, items, attr, extraClass) {
+      const max = Math.max(...items.map((item) => item.count), 1);
+      document.querySelector(target).innerHTML = items.map((item) => {
+        const cls = extraClass ? extraClass(item) : "";
+        const pct = item.pct != null ? ` · ${item.pct}%` : "";
+        return `<button class="bar ${cls}" type="button" data-${attr}="${esc(item.label)}">
+          <span>${esc(item.label)}</span>
+          <span class="track"><i style="width:${(item.count / max) * 100}%"></i></span>
+          <b>${item.count}</b>
+        </button>`;
+      }).join("");
     }
 
     function renderOverview() {
@@ -1016,27 +1672,26 @@
         ["P1", p1, "p1"]
       ].map(([label, count, cls]) => `<button type="button" data-priority-bar="${label}"><span class="pill ${cls}">${label}</span><strong>${count}</strong></button>`).join("");
 
-      const maxStage = Math.max(...countBy("stage").map((item) => item[1]));
-      document.querySelector("#stage-bars").innerHTML = countBy("stage").map(([label, count]) => `
-        <button class="bar" type="button" data-stage-bar="${esc(label)}">
-          <span>${esc(label)}</span>
-          <span class="track"><i style="width:${(count / maxStage) * 100}%"></i></span>
-          <b>${count}</b>
-        </button>`).join("");
+      renderBars("#type-bars", breakdowns.by_type, "type-bar");
+      renderBars("#stage-bars", breakdowns.by_stage, "stage-bar");
+      renderBars("#level-bars", breakdowns.by_level, "level-bar", (item) => item.label === "A 级" ? "grade-a" : "");
+      renderBars("#region-bars", breakdowns.by_country_top10, "region-bar");
 
-      const maxRegion = Math.max(...countBy("r").map((item) => item[1]));
-      document.querySelector("#region-bars").innerHTML = countBy("r").map(([label, count]) => `
-        <button class="bar" type="button" data-region-bar="${esc(label)}">
-          <span>${esc(label)}</span>
-          <span class="track"><i style="width:${(count / maxRegion) * 100}%"></i></span>
-          <b>${count}</b>
-        </button>`).join("");
+      const cov = breakdowns.email_coverage;
+      document.querySelector("#cover-grid").innerHTML = [
+        ["email", "有有效邮箱", cov.with_valid_email, "无邮箱 " + cov.no_email + " 家"],
+        ["active90", "90天活跃", cov.active_90d_companies, "近14天活跃 " + cov.active_14d_companies + " 家"],
+        ["active14", "14天活跃", cov.active_14d_companies, "B 端近14天 " + cov.b_end_active_14d + " 家"],
+        ["gap", "待激活 B 端", cov.b_end_uncontacted_90d, "有效 B 端 " + cov.b_end_total + "｜近90天活跃 " + cov.b_end_active_90d]
+      ].map(([key, label, value, hint]) => `<button class="cover-card" type="button" data-cover="${key}"><div class="label">${label}</div><div class="value">${value}</div><div class="hint">${hint}</div></button>`).join("");
     }
 
     function queueMatch(item) {
-      if (item.title.startsWith("售后")) return { stage: "售后" };
-      const key = item.title.split(" · ")[0].replace("尼泊尔 ", "");
-      return { query: key };
+      const title = item.title;
+      if (title.includes("待激活")) return { cover: "gap" };
+      if (title.includes("Fiamma") || title.includes("Erla")) return { query: "准备下单" };
+      if (title.startsWith("尼泊尔")) return { query: "Golden Globe" };
+      return { query: title.split(" · ")[0] };
     }
 
     function loadDone() {
@@ -1054,7 +1709,7 @@
 
     function renderQueue() {
       const done = new Set(loadDone());
-      document.querySelector("#done-count").textContent = "已勾 " + done.size + "/9";
+      document.querySelector("#done-count").textContent = "已勾 " + done.size + "/" + queueData.length;
       document.querySelector("#queue").innerHTML = queueData.map((item, index) => {
         const id = "q" + index;
         const checked = done.has(id) ? " checked" : "";
@@ -1066,8 +1721,13 @@
             <div><strong>${esc(item.title)}</strong> <span class="pill ${pill}">${esc(item.priority)}</span></div>
           </div>
           <p>${esc(item.summary)} 下一步：${esc(item.next)}</p>
+          <p><small>${esc(item.crm || "")}</small></p>
         </div>`;
       }).join("");
+    }
+
+    function renderNotes() {
+      document.querySelector("#notes").innerHTML = notesData.map((item) => `<div class="item"><span class="pill stage">${esc(item.tag)}</span><p>${esc(item.text)}</p></div>`).join("");
     }
 
     function showToast(text) {
@@ -1094,26 +1754,32 @@
     function resetFilters() {
       priority = "all";
       stage = "all";
+      level = "all";
+      emailStatus = "all";
       region = "all";
+      typeFilter = "all";
+      coverFilter = "all";
       highlight = "";
       sortKey = "";
       sortDir = 1;
       search.value = "";
       stageSelect.value = "all";
+      levelSelect.value = "all";
+      emailSelect.value = "all";
       regionSelect.value = "all";
       render();
     }
 
     function exportCsv() {
       const list = visible();
-      const header = ["客户/联系人", "地区", "当前邮件证据", "销售阶段", "业务类型", "优先级", "下一动作", "负责人", "截止日期", "预估概率"];
+      const header = ["客户/联系人", "国家/地区", "当前证据", "业务类型", "优先级", "下一动作", "负责人", "截止日期", "CRM类型", "CRM等级", "CRM阶段", "邮件状态", "CRM负责人"];
       const lines = [header.join(",")].concat(list.map((row) => [
-        row.n, row.r, row.e, row.stage, row.s, row.p, row.a, row.owner, row.d, row.prob
-      ].map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")));
+        row.n, row.r, row.e, row.s, row.p, row.a, row.owner, row.d || row.crm_next_contact_due || "", row.crm_type, row.crm_level, row.crm_stage, row.email_status, row.crm_owner
+      ].map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")));
       const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = "arthur-dashboard-20261220.csv";
+      link.download = "arthur-crm-dashboard-20261220.csv";
       link.click();
       URL.revokeObjectURL(link.href);
     }
@@ -1121,10 +1787,10 @@
     function jumpToCustomer(item) {
       const match = queueMatch(item);
       resetFilters();
-      if (match.stage) {
-        stage = match.stage;
-        stageSelect.value = match.stage;
-        highlight = "Guillermo";
+      if (match.cover) {
+        coverFilter = match.cover;
+        emailStatus = "仅CRM无近90天邮件";
+        emailSelect.value = emailStatus;
       } else {
         search.value = match.query;
         highlight = match.query;
@@ -1133,10 +1799,13 @@
       document.querySelector("#customer-panel").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    fillSelect(stageSelect, "全部阶段", [...new Set(data.map((row) => row.stage))]);
-    fillSelect(regionSelect, "全部地区", [...new Set(data.map((row) => row.r))]);
+    fillSelect(stageSelect, "全部 CRM 阶段", [...new Set(data.map((row) => row.crm_stage))]);
+    fillSelect(levelSelect, "全部等级", [...new Set(data.map((row) => row.crm_level))]);
+    fillSelect(emailSelect, "全部邮件状态", ["近14天活跃", "近90天有往来", "仅CRM无近90天邮件"]);
+    fillSelect(regionSelect, "全部国家", [...new Set(data.map((row) => row.r))]);
     renderOverview();
     renderQueue();
+    renderNotes();
     render();
 
     document.querySelectorAll("[data-filter]").forEach((btn) => {
@@ -1148,6 +1817,16 @@
     });
     stageSelect.addEventListener("change", () => {
       stage = stageSelect.value;
+      highlight = "";
+      render();
+    });
+    levelSelect.addEventListener("change", () => {
+      level = levelSelect.value;
+      highlight = "";
+      render();
+    });
+    emailSelect.addEventListener("change", () => {
+      emailStatus = emailSelect.value;
       highlight = "";
       render();
     });
@@ -1188,7 +1867,25 @@
       const btn = event.target.closest("[data-stage-bar]");
       if (!btn) return;
       stage = stage === btn.dataset.stageBar ? "all" : btn.dataset.stageBar;
-      stageSelect.value = stage;
+      stageSelect.value = [...stageSelect.options].some((opt) => opt.value === stage) ? stage : "all";
+      if (stageSelect.value === "all") stage = "all";
+      highlight = "";
+      render();
+    });
+    document.querySelector("#level-bars").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-level-bar]");
+      if (!btn) return;
+      const next = btn.dataset.levelBar;
+      level = level === next ? "all" : next;
+      levelSelect.value = [...levelSelect.options].some((opt) => opt.value === level) ? level : "all";
+      if (levelSelect.value === "all") level = "all";
+      highlight = "";
+      render();
+    });
+    document.querySelector("#type-bars").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-type-bar]");
+      if (!btn) return;
+      typeFilter = typeFilter === btn.dataset.typeBar ? "all" : btn.dataset.typeBar;
       highlight = "";
       render();
     });
@@ -1196,7 +1893,29 @@
       const btn = event.target.closest("[data-region-bar]");
       if (!btn) return;
       region = region === btn.dataset.regionBar ? "all" : btn.dataset.regionBar;
-      regionSelect.value = region;
+      regionSelect.value = [...regionSelect.options].some((opt) => opt.value === region) ? region : "all";
+      highlight = "";
+      render();
+    });
+    document.querySelector("#cover-grid").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-cover]");
+      if (!btn) return;
+      const key = btn.dataset.cover;
+      coverFilter = coverFilter === key ? "all" : key;
+      if (coverFilter === "active14") {
+        emailStatus = "近14天活跃";
+        emailSelect.value = emailStatus;
+      } else if (coverFilter === "gap") {
+        emailStatus = "仅CRM无近90天邮件";
+        emailSelect.value = emailStatus;
+      } else if (coverFilter === "active90") {
+        emailStatus = "all";
+        emailSelect.value = "all";
+      } else {
+        emailStatus = "all";
+        emailSelect.value = "all";
+        coverFilter = coverFilter === "email" ? "all" : coverFilter;
+      }
       highlight = "";
       render();
     });
