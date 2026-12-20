@@ -1,39 +1,1229 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arthur 邮件客户工作看板｜孙楠飞</title><style>
-:root{--bg:#f5f7fb;--ink:#172033;--muted:#667085;--line:#e5e9f0;--card:#fff;--blue:#2764d8;--red:#c93636;--amber:#a56500;--green:#18855b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif}.wrap{max-width:1440px;margin:auto;padding:30px}.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:24px}.title{font-size:30px;font-weight:750}.sub{color:var(--muted);margin:6px 0 0}.stamp{font-size:12px;color:var(--muted);text-align:right}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px rgba(20,40,80,.04)}.card{padding:17px}.label{font-size:12px;color:var(--muted)}.value{font-size:28px;font-weight:750;margin-top:5px}.hint{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,.8fr);gap:18px}.panel{padding:20px;margin-bottom:18px}h2{font-size:17px;margin:0 0 6px}.note{font-size:12px;color:var(--muted);margin:0 0 14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:980px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--muted)}td{font-size:13px}.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap}.p0{background:#ffe5e5;color:var(--red)}.p1{background:#fff0d5;color:var(--amber)}.stage{background:#eaf1ff;color:var(--blue)}.queue{display:grid;gap:10px}.item{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}.risk{border-left:3px solid var(--red)}.feasible{border-left:3px solid var(--green)}.item p{margin:5px 0 0;color:#4b5565;font-size:13px}.filters{display:flex;gap:7px;margin:12px 0}.filters button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;color:var(--muted);cursor:pointer}.filters button.active{background:var(--ink);border-color:var(--ink);color:#fff}.foot{color:var(--muted);font-size:12px;padding:2px 2px 22px}@media(max-width:900px){.wrap{padding:18px}.top{display:block}.stamp{text-align:left;margin-top:10px}.grid{grid-template-columns:repeat(2,1fr)}.layout{display:block}}
-.filters{flex-wrap:wrap;align-items:center}.filters input,.filters select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;color:var(--ink)}.filters input{min-width:220px;flex:1}th[data-sort]{cursor:pointer;user-select:none}th[data-sort].active{color:var(--ink)}
-</style></head><body><main class="wrap"><header class="top"><div><div class="title">Arthur 邮件客户工作看板｜孙楠飞</div><p class="sub">近三个月客户、订单、项目与待办的管理检查</p></div><div class="stamp">数据范围：2026/09/20—12/20<br>来源：arthur@syrebo.com 收件箱、已发送与客户归档文件夹<br>口径：邮件线程筛查，不等同于唯一客户或已成交订单；已结合截至 12/20 的已确认口径排除非本人归属与已关闭垃圾线索<br>最新证据：2026/12/20<br>生成时间：2026-12-20 (UTC+8)<br>邮箱最新邮件：2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件</div></header>
-<section class="grid"><div class="card"><div class="label">窗口邮件</div><div class="value">324</div><div class="hint">收件 136｜已发 188</div></div><div class="card"><div class="label">业务型记录</div><div class="value">401</div><div class="hint">含 info@ 首封抄送与内部转发，不含草稿、广告与系统通知</div></div><div class="card"><div class="label">重点 P0</div><div class="value">4</div><div class="hint">会议、进口资料、售后尺码与交期</div></div><div class="card"><div class="label">待闭环线程</div><div class="value">41</div><div class="hint">客户曾来信、我方最后发出后未见回音</div></div><div class="card"><div class="label">最新业务证据</div><div class="value">36</div><div class="hint">12/06—12/20 有新往来的客户线程</div></div></section><section class="panel"><h2>销售负责人总览</h2><p class="note">以下为管理用筛查指标；成交概率、金额和截止日期需由负责人回填 CRM 或订单台账确认。</p><div class="grid" style="margin:0"><div class="card"><div class="label">有效商机</div><div class="value">12</div><div class="hint">集中在 Ortopedia Ana/Meditouch/MASTER FAR/Idea Medicals/PFMS/Medhelper 等</div></div><div class="card"><div class="label">7天内必须动作</div><div class="value">4</div><div class="hint">P0 项目逐条收口</div></div><div class="card"><div class="label">外发待回收</div><div class="value">99</div><div class="hint">最后一封为我方发出的客户线程；不能用发送量代替推进</div></div><div class="card"><div class="label">老化风险</div><div class="value">27</div><div class="hint">客户曾来信、超过30天无回音，需回收结果或淘汰</div></div></div></section><div class="layout"><div><section class="panel"><h2>客户与项目明细</h2><p class="note">保留客户、联系人、当前证据、可行性、风险和下一动作，方便领导检查闭环。</p><div class="filters"><button class="active" data-filter="all">全部</button><button data-filter="P0">P0</button><button data-filter="P1">P1</button><select id="stage" aria-label="按销售阶段筛选"><option value="all">全部阶段</option><option value="合作评估">合作评估</option><option value="商务/订单">商务/订单</option><option value="需求/报价">需求/报价</option><option value="线索/需求">线索/需求</option><option value="售后">售后</option></select><input id="q" type="search" placeholder="搜索客户、阶段、优先级或内容" aria-label="搜索客户、阶段、优先级或内容"></div><div class="tablewrap"><table><thead><tr><th data-sort="n">客户/联系人</th><th data-sort="r">地区</th><th data-sort="e">当前邮件证据</th><th data-sort="stage">销售阶段</th><th data-sort="p">优先级</th><th data-sort="a">下一动作</th><th data-sort="d">截止日期</th><th data-sort="prob">预估概率</th></tr></thead><tbody id="rows"></tbody></table></div></section></div><aside><section class="panel"><h2>本周行动队列</h2><div class="queue"><div class="item risk"><div><strong>Ortopedia Ana · 墨西哥</strong> <span class="pill p0">P0</span></div><p>12/18 已确认 12/22（周二）北京时间 9:00 线上会议。 下一步：会前准备助行外骨骼演示；会后记录型号、数量与下一步。</p></div><div class="item feasible"><div><strong>Meditouch · 以色列</strong> <span class="pill p0">P0</span></div><p>12/17 客户要求按 SKU 提供 PI、装箱单、IEC 证书、说明书、CE/FDA、EUDAMED；12/18 Arthur 回复将尽快准备。Arthur 本人跟进。 下一步：以 Arthur 的准备进度为准。</p></div><div class="item risk"><div><strong>Medhelper · 摩尔多瓦</strong> <span class="pill p0">P0</span></div><p>备用康复手套 M/L 尺码争议，12/08 Arthur 说明 M/L 在 1—4 号箱后，邮件中未见客户回复。 下一步：确认客户是否核对 1—4 号箱，必要时定补发方案。</p></div><div class="item risk"><div><strong>PFMS · 波兰/乌克兰</strong> <span class="pill p0">P0</span></div><p>12/03 询问 12/28 前能否交货及直发乌克兰；最后回复正文未能读取，之后无新邮件。 下一步：核对 12/03 回复内容，确认交期与发货状态。</p></div><div class="item feasible"><div><strong>Moovartes · 比利时</strong> <span class="pill p1">P1</span></div><p>12/15 客户问 E12E 与 C10 手套是否相同；Arthur 当日已回复。 下一步：核对回复内容，等待下单。</p></div><div class="item feasible"><div><strong>MASTER FAR · 阿根廷</strong> <span class="pill p1">P1</span></div><p>12/10 已附价目表逐项回复独家、ANMAT 等问题。 下一步：等待客户反馈。</p></div><div class="item feasible"><div><strong>Idea Medicals · 巴基斯坦</strong> <span class="pill p1">P1</span></div><p>原招标已截止；12/16 已发目录与证书，客户另有康复项目。 下一步：等待客户选定型号。</p></div><div class="item feasible"><div><strong>尼泊尔 Golden Globe</strong> <span class="pill p1">P1</span></div><p>12/14 已回复独家条件与注册问题。 下一步：等待客户回复首选型号与注册要求。</p></div><div class="item feasible"><div><strong>售后：Guillermo、Maria</strong> <span class="pill p1">P1</span></div><p>12/11 已分别回复，请客户提供订单信息或购买时间。 下一步：等待客户信息后核查。</p></div></div></section><section class="panel"><h2>领导管理与改进要求</h2><div class="queue"><div class="item"><span class="pill stage">收口</span><p>窗口内已发 188 封、外部来信 136 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。</p></div><div class="item"><span class="pill stage">聚焦</span><p>12/06—12/20 有新往来的客户线程 36 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等。</p></div><div class="item"><span class="pill stage">首封</span><p>Idea Medicals 与 Lucas Azaro 的 12 月回复中，Arthur 都说明其 info@ 询盘此前被延误；Lucas 一方 12/18 回复“CANCELAR”。首封延误会影响后续转化。</p></div><div class="item"><span class="pill stage">证据</span><p>Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取，结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。</p></div><div class="item"><span class="pill stage">老化</span><p>27 个客户曾来信的线程超过 30 天无回音（如 FRIMED、DMS、UBH、Shimato），需回收结果或标记暂缓。</p></div><div class="item"><span class="pill stage">口径</span><p>PIU、CARE ZONE、Deaam、KIO MED、AELO GRUP 等已按截至 12/20 的已确认口径处理，不列入 Arthur 待办。</p></div></div></section></aside></div><div class="foot">公开 GitHub 看板：包含客户名称、联系人邮箱、订单、物流、售后和项目细节。邮件证据不代表最终成交或完成；财务、CRM、物流和法规结果需回源复核。建议每周更新销售阶段、金额、概率、负责人、下一动作、截止日期和失单原因。数据最新邮件证据截至 2026/12/20，邮箱最新邮件为 2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件。</div></main><script>const data=[{"n":"Ortopedia Ana / Evelyn Martinez · aux.comprasortopediaana@gmail.com","r":"墨西哥","e":"12/16 Arthur 补发 SY-EW02、SY-EW02C 资料并报价；12/17—18 双方确认线上会议，12/18 Arthur 确认周二（12/22）北京时间 9:00 并发送会议信息","s":"经销/视频演示","p":"P0","a":"12/22 9:00 线上会议：演示适合行动不便老年人的助行外骨骼，会后记录型号意向、数量与下一步。","stage":"合作评估","owner":"孙楠飞","d":"2026-12-22","prob":"50%（待确认）"},{"n":"Meditouch / Avraham Cohen、Moshe Druker · avraham@meditouch.co.il","r":"以色列","e":"12/13 客户列出首批拟进口系统；12/14 Arthur 回复首单方案；12/17 客户要求提供进口所需资料（PI 含 SKU 与 HS 编码、装箱单、IEC 60601 证书、说明书与技术规格、CE/FDA、EUDAMED），12/18 Arthur 回复将尽快准备","s":"订单/进口资料","p":"P0","a":"Arthur 本人跟进中：按客户要求准备并按 SKU 整理进口资料。","stage":"商务/订单","owner":"孙楠飞","d":"2026-12-24","prob":"50%（待确认）"},{"n":"Medhelper / Adrian Turcan · medhelper.md@gmail.com","r":"摩尔多瓦","e":"12/04、12/07 客户称收到的备用康复手套缺 M、L 码；12/07、12/08 Arthur 说明装箱顺序与发票不同，M/L 在 1—4 号箱；之后邮件中未见客户回复","s":"售后/尺码","p":"P0","a":"确认客户是否已核对 1—4 号箱；若确缺 M/L，给出补发或更换方案。","stage":"商务/订单","owner":"孙楠飞","d":"2026-12-24","prob":"50%（待确认）"},{"n":"PFMS / Dorota Kopińska · dk@pfms.com.pl","r":"波兰（交货乌克兰）","e":"12/03 紧急询价下肢康复设备，要求 12/28 前交货、问能否直发乌克兰；Arthur 12/03 23:24 最后回复（正文未能读取）；之后无新邮件","s":"报价/交期","p":"P0","a":"核对 12/03 回复是否已回答交期与报价；12/28 交期临近，确认订单与发货状态。","stage":"需求/报价","owner":"孙楠飞","d":"2026-12-24","prob":"50%（待确认）"},{"n":"Moovartes / Sophie Petit · sophie@moovartes.com","r":"比利时","e":"12/08 Arthur 报备用手套可按个订、康复手套与数据手套单价；12/15 客户问 SY-HRE12E 与 SY-HRC10 的手套是否相同、为何需指定机型；Arthur 12/15 21:30 已回复（正文未能读取）","s":"配件/复购","p":"P1","a":"核对 12/15 回复是否说明两种手套的适用机型，等待客户下单。","stage":"商务/订单","owner":"孙楠飞","d":"2026-12-31","prob":"50%（待确认）"},{"n":"MASTER FAR SRL / Bárbara Bustamante · bbustamante@masterfar.com.ar","r":"阿根廷","e":"12/09 客户就 2027 新业务部门详询经销价、MOQ、独家、ANMAT 注册与租赁模式；12/10 Arthur 附价目表逐项回复；之后未见客户回信","s":"经销/独家","p":"P1","a":"留意客户对价目表与独家条件的反馈；独家条款须另行批准。","stage":"合作评估","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"Idea Medicals / Muhammad Khalil · khalil@ideamedicals.com","r":"巴基斯坦","e":"12/16 Arthur 回复并推荐 SY-HR08E；客户同日回复原手部康复系统招标已截止，但另有理疗康复项目，索要完整目录与证书，并称有 DRAP 注册团队；12/16 Arthur 发送目录、对比表与证书","s":"经销/注册","p":"P1","a":"等待客户从目录中选定后续项目型号。","stage":"合作评估","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"Golden Globe International / Bishwa Shakya · shakya.bishwa@gmail.com","r":"尼泊尔","e":"12/12 客户希望成为独家经销商，索要独家协议草稿、目录与经销价；12/14 Arthur 说明临床款独家需年度承诺、家用款不给独家，并询问当地注册要求；之后未见回信","s":"经销/独家","p":"P1","a":"等待客户回复首选型号、渠道类型与注册要求。","stage":"合作评估","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"IME SAS / Equipo de Compras · proveedores@i-me.com.co","r":"哥伦比亚","e":"11/06—11/11 围绕哥伦比亚销售证明、授权函与价目表往来；12/11 Arthur 按 WhatsApp 沟通重发 11/11 邮件；之后未见邮件回复","s":"经销/资料","p":"P1","a":"留意邮件或 WhatsApp 反馈。","stage":"合作评估","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"Sheila · sheilavieira251979@gmail.com","r":"巴西","e":"11/29 官网留言咨询助行康复；11/30 info@ 首封；12/15 Arthur 跟进并附助行外骨骼资料，询问个人用户或经销商身份；未见回信","s":"跟进/资格","p":"P1","a":"等待客户回复用途。","stage":"线索/需求","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"cielo · cielo_gvl04@hotmail.com","r":"墨西哥","e":"11/23 info@ 首封；12/17 Arthur 回复客户所需左右手 SY-HRC10 一套的价格，并请确认价格与自行清关；未见回信","s":"报价/跟进","p":"P1","a":"等待客户确认价格与清关。","stage":"线索/需求","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"greatkhanadan · greatkhanadan@gmail.com","r":"巴基斯坦","e":"11/20 info@ 首封；12/17 Arthur 跟进，附家用与临床系列资料，询问偏好产品及个人或经销用途；未见回信","s":"跟进/资格","p":"P1","a":"等待客户回复偏好产品与用途。","stage":"线索/需求","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"Guillermo S. Paez · guillermosilvapaez@gmail.com","r":"待核实","e":"11/15 客户称购买的儿童右手 XS 手套一直未收到；12/11 Arthur 回复致歉，请提供购买渠道、订单号及下单姓名电话以便核查；未见回信","s":"售后/未收到货","p":"P1","a":"等待客户提供订单信息后核查物流。","stage":"售后","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"Maria Melnikova · maryraspopova@gmail.com","r":"待核实","e":"10/28 客户反馈设备单次训练时限及内部电机故障；12/11 Arthur 回复询问购买时间，说明保修期内可维修或更换；未见回信","s":"售后/故障","p":"P1","a":"等待客户提供购买时间以判断保修。","stage":"售后","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"Scoop / Ebrahim Mousa · technical@scoop-ksa.com","r":"沙特","e":"12/11 Arthur 确认在无法按对方要求定制的前提下是否仍来访；12/14 客户表示仍有兴趣、周五见面；12/18 客户已到上海，Arthur 回复改用 WhatsApp 沟通","s":"来访/OEM","p":"P1","a":"定制需求无法满足；来访后续以 Arthur 与客户的沟通结果为准。","stage":"合作评估","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"FRIMED / Karen Fried · karen.fried@frimed.cl","r":"智利","e":"10/22—10/28 经销合作多轮往来（含线上会议）；之后窗口内无新邮件","s":"经销/渠道","p":"P1","a":"回收会议后的采购意向，或标记暂缓。","stage":"合作评估","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"},{"n":"DMS Qatar · info@dmsqa.com","r":"卡塔尔","e":"9/22—9/24 AL NOOR 项目需求多轮往来，9/24 Arthur 最后回复；之后窗口内无新邮件","s":"项目/报价","p":"P1","a":"确认 AL NOOR 项目是否仍在推进，或标记暂缓。","stage":"线索/需求","owner":"孙楠飞","d":"2026-12-31","prob":"20%（待确认）"}];
-const rows=document.querySelector('#rows');
-const search=document.querySelector('#q');
-const stageSelect=document.querySelector('#stage');
-let priority='all';
-let stage='all';
-let sortKey='';
-let sortDir=1;
-function hay(x){return [x.n,x.r,x.e,x.s,x.p,x.a,x.stage,x.owner,x.d,x.prob].join(' ').toLowerCase()}
-function visible(){
-  const q=(search.value||'').trim().toLowerCase();
-  let list=data.filter(x=>(priority==='all'||x.p===priority)&&(stage==='all'||x.stage===stage)&&(!q||hay(x).includes(q)||x.p.toLowerCase()===q||x.stage.toLowerCase().includes(q)));
-  if(sortKey){
-    list=[...list].sort((a,b)=>String(a[sortKey]).localeCompare(String(b[sortKey]),'zh')*sortDir);
-  }
-  return list;
-}
-function render(){
-  const list=visible();
-  rows.innerHTML=list.length?list.map(x=>`<tr><td><strong>${esc(x.n)}</strong></td><td>${esc(x.r)}</td><td>${esc(x.e)}</td><td><span class="pill stage">${esc(x.stage)}</span></td><td><span class="pill ${esc(x.p).toLowerCase()}">${esc(x.p)}</span></td><td>${esc(x.a)}<br><small>${esc(x.owner)}</small></td><td>${esc(x.d)}</td><td>${esc(x.prob)}</td></tr>`).join(''):'<tr><td colspan="8">无匹配记录</td></tr>';
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function setActive(selector,attr,value){
-  document.querySelectorAll(selector).forEach(b=>b.classList.toggle('active',b.dataset[attr]===value));
-}
-render();
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{priority=b.dataset.filter;setActive('[data-filter]','filter',priority);render()});
-stageSelect.addEventListener('change',()=>{stage=stageSelect.value;render()});
-search.addEventListener('input',render);
-document.querySelectorAll('th[data-sort]').forEach(th=>th.onclick=()=>{
-  const key=th.dataset.sort;
-  if(sortKey===key){sortDir*=-1}else{sortKey=key;sortDir=1}
-  document.querySelectorAll('th[data-sort]').forEach(x=>x.classList.toggle('active',x===th));
-  render();
-});</script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Arthur 邮件客户工作看板｜孙楠飞</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e5e9f0;
+      --card: #fff;
+      --blue: #2764d8;
+      --red: #c93636;
+      --amber: #a56500;
+      --green: #18855b;
+      --shadow: 0 8px 24px rgba(20, 40, 80, .06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Arial, sans-serif;
+    }
+    .wrap { max-width: 1440px; margin: auto; padding: 22px 24px 36px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .title { font-size: 28px; font-weight: 750; letter-spacing: -.02em; }
+    .sub { color: var(--muted); margin: 4px 0 0; }
+    .meta {
+      min-width: 240px;
+      text-align: right;
+    }
+    .chips { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 650;
+    }
+    details.scope {
+      margin-top: 8px;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    details.scope summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    details.scope p { margin: 8px 0 0; color: #4b5565; font-size: 12px; }
+    .kpi-grid, .overview-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .overview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card, .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card { padding: 16px 16px 14px; }
+    .card.kpi { border-top: 3px solid var(--blue); }
+    .card.kpi .value { font-size: 30px; }
+    .card.overview { padding: 12px 14px; background: #fbfcfe; }
+    .card.overview .value { font-size: 24px; }
+    .label { font-size: 12px; color: var(--muted); }
+    .value { font-weight: 750; margin-top: 4px; line-height: 1.15; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .panel { padding: 18px; margin-bottom: 16px; }
+    h2 { font-size: 17px; margin: 0 0 6px; }
+    .note { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+    .viz {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 16px;
+    }
+    .viz h3 { margin: 0 0 10px; font-size: 13px; color: var(--muted); font-weight: 700; }
+    .donut-wrap { display: flex; gap: 12px; align-items: center; }
+    .donut { width: 92px; height: 92px; }
+    .legend { display: grid; gap: 8px; }
+    .legend button, .bar {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+    }
+    .legend button {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 9px;
+      background: #fff;
+    }
+    .legend button.active, .bar.active { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .bars { display: grid; gap: 7px; }
+    .bar {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr) 28px;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .track {
+      height: 8px;
+      background: #eef2f7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .track i { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
+    .bar.p0 .track i { background: var(--red); }
+    .bar.p1 .track i { background: #d08900; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    aside {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .toolbar button, .toolbar select, .toolbar input {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      color: var(--ink);
+      font: inherit;
+    }
+    .toolbar button { color: var(--muted); cursor: pointer; }
+    .toolbar button.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .toolbar input { min-width: 180px; flex: 1; }
+    .count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .tablewrap { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 0; }
+    th, td { padding: 11px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { font-size: 12px; color: var(--muted); }
+    td { font-size: 13px; }
+    td:nth-child(2), td:nth-child(4), td:nth-child(5), td:nth-child(6), td:nth-child(8) { white-space: nowrap; }
+    .cust { min-width: 190px; }
+    th[data-sort] { cursor: pointer; user-select: none; white-space: nowrap; }
+    th[data-sort].active { color: var(--ink); }
+    .sort-ind { display: inline-block; width: 1em; color: var(--blue); }
+    tr.highlight { background: #f3f7ff; }
+    .cust strong { display: block; }
+    .cust small { color: var(--muted); }
+    .copy {
+      margin-top: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .p0 { background: #ffe5e5; color: var(--red); }
+    .p1 { background: #fff0d5; color: var(--amber); }
+    .stage { background: #eaf1ff; color: var(--blue); }
+    .type { background: #eef8f3; color: var(--green); }
+    .due {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      font-weight: 700;
+    }
+    .due small { font-weight: 650; }
+    .due-urgent { color: var(--red); }
+    .due-soon { color: var(--amber); }
+    .due-later { color: var(--muted); }
+    .cards { display: none; gap: 10px; }
+    .mcard {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fbfcfe;
+    }
+    .mcard.highlight { outline: 2px solid var(--blue); }
+    .mhead { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .mcard p { margin: 6px 0 0; color: #4b5565; font-size: 13px; }
+    .queue { display: grid; gap: 10px; }
+    .item {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fbfcfe;
+    }
+    .item.risk { border-left: 3px solid var(--red); }
+    .item.feasible { border-left: 3px solid var(--green); }
+    .item.clickable { cursor: pointer; }
+    .item.done { opacity: .62; }
+    .item.done strong { text-decoration: line-through; }
+    .item p { margin: 5px 0 0; color: #4b5565; font-size: 13px; }
+    .qhead { display: flex; gap: 8px; align-items: flex-start; }
+    .qhead label { display: flex; gap: 8px; align-items: flex-start; flex: 1; cursor: pointer; }
+    .queue-tools {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .queue-tools button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 4px 8px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .foot { color: var(--muted); font-size: 12px; padding: 2px 2px 8px; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .18s ease;
+      z-index: 20;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty { color: var(--muted); padding: 18px 8px; }
+    @media (max-width: 1100px) {
+      .viz { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      aside { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .wrap { padding: 14px 14px 28px; }
+      .topbar { display: block; }
+      .meta { text-align: left; margin-top: 10px; }
+      .chips { justify-content: flex-start; }
+      .title { font-size: 24px; }
+      aside { grid-template-columns: 1fr; }
+      .kpi-grid, .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid .card:last-child { grid-column: 1 / -1; }
+      .tablewrap { display: none; }
+      .cards { display: grid; }
+      .count { margin-left: 0; width: 100%; }
+      .toolbar input { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="title">Arthur 邮件客户工作看板｜孙楠飞</div>
+        <p class="sub">近三个月客户、订单、项目与待办的管理检查</p>
+      </div>
+      <div class="meta">
+        <div class="chips">
+          <span class="chip">2026/09/20—12/20</span>
+          <span class="chip">截至 12/18 18:21</span>
+        </div>
+        <details class="scope">
+          <summary>数据口径与来源</summary>
+          <p>来源：arthur@syrebo.com 收件箱、已发送与客户归档文件夹</p>
+          <p>口径：邮件线程筛查，不等同于唯一客户或已成交订单；已结合截至 12/20 的已确认口径排除非本人归属与已关闭垃圾线索</p>
+          <p>最新证据：2026/12/20</p>
+          <p>生成时间：2026-12-20 (UTC+8)</p>
+          <p>邮箱最新邮件：2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件</p>
+        </details>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="核心指标">
+        <article class="card kpi">
+          <div class="label">窗口邮件</div>
+          <div class="value">324</div>
+          <div class="hint">收件 136｜已发 188</div>
+        </article>
+        <article class="card kpi">
+          <div class="label">业务型记录</div>
+          <div class="value">401</div>
+          <div class="hint">含 info@ 首封抄送与内部转发，不含草稿、广告与系统通知</div>
+        </article>
+        <article class="card kpi">
+          <div class="label">重点 P0</div>
+          <div class="value">4</div>
+          <div class="hint">会议、进口资料、售后尺码与交期</div>
+        </article>
+        <article class="card kpi">
+          <div class="label">待闭环线程</div>
+          <div class="value">41</div>
+          <div class="hint">客户曾来信、我方最后发出后未见回音</div>
+        </article>
+        <article class="card kpi">
+          <div class="label">最新业务证据</div>
+          <div class="value">36</div>
+          <div class="hint">12/06—12/20 有新往来的客户线程</div>
+        </article>
+    </section>
+
+    <section class="panel">
+      <h2>销售负责人总览</h2>
+      <p class="note">以下为管理用筛查指标；成交概率、金额和截止日期需由负责人回填 CRM 或订单台账确认。</p>
+      <div class="overview-grid">
+        <article class="card overview">
+          <div class="label">有效商机</div>
+          <div class="value">12</div>
+          <div class="hint">集中在 Ortopedia Ana/Meditouch/MASTER FAR/Idea Medicals/PFMS/Medhelper 等</div>
+        </article>
+        <article class="card overview">
+          <div class="label">7天内必须动作</div>
+          <div class="value">4</div>
+          <div class="hint">P0 项目逐条收口</div>
+        </article>
+        <article class="card overview">
+          <div class="label">外发待回收</div>
+          <div class="value">99</div>
+          <div class="hint">最后一封为我方发出的客户线程；不能用发送量代替推进</div>
+        </article>
+        <article class="card overview">
+          <div class="label">老化风险</div>
+          <div class="value">27</div>
+          <div class="hint">客户曾来信、超过30天无回音，需回收结果或淘汰</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>客户结构一览</h2>
+      <p class="note">按当前 17 条客户明细动态汇总。点击优先级、阶段或地区可直接筛选下方列表。</p>
+      <div class="viz">
+        <div>
+          <h3>优先级</h3>
+          <div class="donut-wrap">
+            <svg class="donut" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="15.5" fill="none" stroke="#fff0d5" stroke-width="5"></circle>
+              <circle id="donut-p0" cx="18" cy="18" r="15.5" fill="none" stroke="#c93636" stroke-width="5" stroke-linecap="butt" transform="rotate(-90 18 18)"></circle>
+            </svg>
+            <div class="legend" id="priority-legend"></div>
+          </div>
+        </div>
+        <div>
+          <h3>销售阶段</h3>
+          <div class="bars" id="stage-bars"></div>
+        </div>
+        <div>
+          <h3>地区分布</h3>
+          <div class="bars" id="region-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div>
+        <section class="panel" id="customer-panel">
+          <h2>客户与项目明细</h2>
+          <p class="note">保留客户、联系人、当前证据、业务类型和下一动作，方便领导检查闭环。</p>
+          <div class="toolbar">
+            <button class="active" data-filter="all" type="button">全部</button>
+            <button data-filter="P0" type="button">P0</button>
+            <button data-filter="P1" type="button">P1</button>
+            <select id="stage" aria-label="按销售阶段筛选"></select>
+            <select id="region" aria-label="按地区筛选"></select>
+            <input id="q" type="search" placeholder="搜索客户、阶段、优先级或内容" aria-label="搜索客户、阶段、优先级或内容">
+            <button id="reset" type="button">清空筛选</button>
+            <button id="export" type="button">导出当前筛选 CSV</button>
+            <div class="count" id="count">显示 17 / 17 条</div>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-sort="n">客户/联系人 <span class="sort-ind"></span></th>
+                  <th data-sort="r">地区 <span class="sort-ind"></span></th>
+                  <th data-sort="e">当前邮件证据 <span class="sort-ind"></span></th>
+                  <th data-sort="stage">销售阶段 <span class="sort-ind"></span></th>
+                  <th data-sort="s">业务类型 <span class="sort-ind"></span></th>
+                  <th data-sort="p">优先级 <span class="sort-ind"></span></th>
+                  <th data-sort="a">下一动作 <span class="sort-ind"></span></th>
+                  <th data-sort="d">截止日期 <span class="sort-ind"></span></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="cards" id="cards"></div>
+        </section>
+      </div>
+      <aside>
+        <section class="panel">
+          <h2>本周行动队列</h2>
+          <div class="queue-tools">
+            <span id="done-count">已勾 0/9</span>
+            <button id="reset-done" type="button">重置勾选</button>
+          </div>
+          <div class="queue" id="queue"></div>
+        </section>
+        <section class="panel">
+          <h2>领导管理与改进要求</h2>
+          <div class="queue">
+          <div class="item">
+            <span class="pill stage">收口</span>
+            <p>窗口内已发 188 封、外部来信 136 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。</p>
+          </div>
+          <div class="item">
+            <span class="pill stage">聚焦</span>
+            <p>12/06—12/20 有新往来的客户线程 36 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等。</p>
+          </div>
+          <div class="item">
+            <span class="pill stage">首封</span>
+            <p>Idea Medicals 与 Lucas Azaro 的 12 月回复中，Arthur 都说明其 info@ 询盘此前被延误；Lucas 一方 12/18 回复“CANCELAR”。首封延误会影响后续转化。</p>
+          </div>
+          <div class="item">
+            <span class="pill stage">证据</span>
+            <p>Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取，结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。</p>
+          </div>
+          <div class="item">
+            <span class="pill stage">老化</span>
+            <p>27 个客户曾来信的线程超过 30 天无回音（如 FRIMED、DMS、UBH、Shimato），需回收结果或标记暂缓。</p>
+          </div>
+          <div class="item">
+            <span class="pill stage">口径</span>
+            <p>PIU、CARE ZONE、Deaam、KIO MED、AELO GRUP 等已按截至 12/20 的已确认口径处理，不列入 Arthur 待办。</p>
+          </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <div class="foot">公开 GitHub 看板：包含客户名称、联系人邮箱、订单、物流、售后和项目细节。邮件证据不代表最终成交或完成；财务、CRM、物流和法规结果需回源复核。建议每周更新销售阶段、金额、概率、负责人、下一动作、截止日期和失单原因。数据最新邮件证据截至 2026/12/20，邮箱最新邮件为 2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件。</div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const DASH = {
+  "meta": {
+    "title": "Arthur 邮件客户工作看板｜孙楠飞",
+    "subtitle": "近三个月客户、订单、项目与待办的管理检查",
+    "date_range": "2026/09/20—12/20",
+    "latest_evidence_date": "2026/12/20",
+    "source": "arthur@syrebo.com 收件箱、已发送与客户归档文件夹",
+    "scope_note": "口径：邮件线程筛查，不等同于唯一客户或已成交订单；已结合截至 12/20 的已确认口径排除非本人归属与已关闭垃圾线索",
+    "generated_at": "2026-12-20 (UTC+8)",
+    "mailbox_latest_message": "2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件"
+  },
+  "top_metrics": [
+    {
+      "key": "window_emails",
+      "label": "窗口邮件",
+      "value": "324",
+      "hint": "收件 136｜已发 188"
+    },
+    {
+      "key": "business_records",
+      "label": "业务型记录",
+      "value": "401",
+      "hint": "含 info@ 首封抄送与内部转发，不含草稿、广告与系统通知"
+    },
+    {
+      "key": "p0_count",
+      "label": "重点 P0",
+      "value": "4",
+      "hint": "会议、进口资料、售后尺码与交期"
+    },
+    {
+      "key": "open_loop_threads",
+      "label": "待闭环线程",
+      "value": "41",
+      "hint": "客户曾来信、我方最后发出后未见回音"
+    },
+    {
+      "key": "latest_evidence",
+      "label": "最新业务证据",
+      "value": "36",
+      "hint": "12/06—12/20 有新往来的客户线程"
+    }
+  ],
+  "overview_metrics": [
+    {
+      "key": "effective_opportunities",
+      "label": "有效商机",
+      "value": "12",
+      "hint": "集中在 Ortopedia Ana/Meditouch/MASTER FAR/Idea Medicals/PFMS/Medhelper 等"
+    },
+    {
+      "key": "must_act_7d",
+      "label": "7天内必须动作",
+      "value": "4",
+      "hint": "P0 项目逐条收口"
+    },
+    {
+      "key": "outbound_pending_recovery",
+      "label": "外发待回收",
+      "value": "99",
+      "hint": "最后一封为我方发出的客户线程；不能用发送量代替推进"
+    },
+    {
+      "key": "aging_risk",
+      "label": "老化风险",
+      "value": "27",
+      "hint": "客户曾来信、超过30天无回音，需回收结果或淘汰"
+    }
+  ],
+  "table_rows": [
+    {
+      "n": "Ortopedia Ana / Evelyn Martinez · aux.comprasortopediaana@gmail.com",
+      "r": "墨西哥",
+      "e": "12/16 Arthur 补发 SY-EW02、SY-EW02C 资料并报价；12/17—18 双方确认线上会议，12/18 Arthur 确认周二（12/22）北京时间 9:00 并发送会议信息",
+      "s": "经销/视频演示",
+      "p": "P0",
+      "a": "12/22 9:00 线上会议：演示适合行动不便老年人的助行外骨骼，会后记录型号意向、数量与下一步。",
+      "stage": "合作评估",
+      "owner": "孙楠飞",
+      "d": "2026-12-22",
+      "prob": "50%（待确认）"
+    },
+    {
+      "n": "Meditouch / Avraham Cohen、Moshe Druker · avraham@meditouch.co.il",
+      "r": "以色列",
+      "e": "12/13 客户列出首批拟进口系统；12/14 Arthur 回复首单方案；12/17 客户要求提供进口所需资料（PI 含 SKU 与 HS 编码、装箱单、IEC 60601 证书、说明书与技术规格、CE/FDA、EUDAMED），12/18 Arthur 回复将尽快准备",
+      "s": "订单/进口资料",
+      "p": "P0",
+      "a": "Arthur 本人跟进中：按客户要求准备并按 SKU 整理进口资料。",
+      "stage": "商务/订单",
+      "owner": "孙楠飞",
+      "d": "2026-12-24",
+      "prob": "50%（待确认）"
+    },
+    {
+      "n": "Medhelper / Adrian Turcan · medhelper.md@gmail.com",
+      "r": "摩尔多瓦",
+      "e": "12/04、12/07 客户称收到的备用康复手套缺 M、L 码；12/07、12/08 Arthur 说明装箱顺序与发票不同，M/L 在 1—4 号箱；之后邮件中未见客户回复",
+      "s": "售后/尺码",
+      "p": "P0",
+      "a": "确认客户是否已核对 1—4 号箱；若确缺 M/L，给出补发或更换方案。",
+      "stage": "商务/订单",
+      "owner": "孙楠飞",
+      "d": "2026-12-24",
+      "prob": "50%（待确认）"
+    },
+    {
+      "n": "PFMS / Dorota Kopińska · dk@pfms.com.pl",
+      "r": "波兰（交货乌克兰）",
+      "e": "12/03 紧急询价下肢康复设备，要求 12/28 前交货、问能否直发乌克兰；Arthur 12/03 23:24 最后回复（正文未能读取）；之后无新邮件",
+      "s": "报价/交期",
+      "p": "P0",
+      "a": "核对 12/03 回复是否已回答交期与报价；12/28 交期临近，确认订单与发货状态。",
+      "stage": "需求/报价",
+      "owner": "孙楠飞",
+      "d": "2026-12-24",
+      "prob": "50%（待确认）"
+    },
+    {
+      "n": "Moovartes / Sophie Petit · sophie@moovartes.com",
+      "r": "比利时",
+      "e": "12/08 Arthur 报备用手套可按个订、康复手套与数据手套单价；12/15 客户问 SY-HRE12E 与 SY-HRC10 的手套是否相同、为何需指定机型；Arthur 12/15 21:30 已回复（正文未能读取）",
+      "s": "配件/复购",
+      "p": "P1",
+      "a": "核对 12/15 回复是否说明两种手套的适用机型，等待客户下单。",
+      "stage": "商务/订单",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "50%（待确认）"
+    },
+    {
+      "n": "MASTER FAR SRL / Bárbara Bustamante · bbustamante@masterfar.com.ar",
+      "r": "阿根廷",
+      "e": "12/09 客户就 2027 新业务部门详询经销价、MOQ、独家、ANMAT 注册与租赁模式；12/10 Arthur 附价目表逐项回复；之后未见客户回信",
+      "s": "经销/独家",
+      "p": "P1",
+      "a": "留意客户对价目表与独家条件的反馈；独家条款须另行批准。",
+      "stage": "合作评估",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "Idea Medicals / Muhammad Khalil · khalil@ideamedicals.com",
+      "r": "巴基斯坦",
+      "e": "12/16 Arthur 回复并推荐 SY-HR08E；客户同日回复原手部康复系统招标已截止，但另有理疗康复项目，索要完整目录与证书，并称有 DRAP 注册团队；12/16 Arthur 发送目录、对比表与证书",
+      "s": "经销/注册",
+      "p": "P1",
+      "a": "等待客户从目录中选定后续项目型号。",
+      "stage": "合作评估",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "Golden Globe International / Bishwa Shakya · shakya.bishwa@gmail.com",
+      "r": "尼泊尔",
+      "e": "12/12 客户希望成为独家经销商，索要独家协议草稿、目录与经销价；12/14 Arthur 说明临床款独家需年度承诺、家用款不给独家，并询问当地注册要求；之后未见回信",
+      "s": "经销/独家",
+      "p": "P1",
+      "a": "等待客户回复首选型号、渠道类型与注册要求。",
+      "stage": "合作评估",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "IME SAS / Equipo de Compras · proveedores@i-me.com.co",
+      "r": "哥伦比亚",
+      "e": "11/06—11/11 围绕哥伦比亚销售证明、授权函与价目表往来；12/11 Arthur 按 WhatsApp 沟通重发 11/11 邮件；之后未见邮件回复",
+      "s": "经销/资料",
+      "p": "P1",
+      "a": "留意邮件或 WhatsApp 反馈。",
+      "stage": "合作评估",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "Sheila · sheilavieira251979@gmail.com",
+      "r": "巴西",
+      "e": "11/29 官网留言咨询助行康复；11/30 info@ 首封；12/15 Arthur 跟进并附助行外骨骼资料，询问个人用户或经销商身份；未见回信",
+      "s": "跟进/资格",
+      "p": "P1",
+      "a": "等待客户回复用途。",
+      "stage": "线索/需求",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "cielo · cielo_gvl04@hotmail.com",
+      "r": "墨西哥",
+      "e": "11/23 info@ 首封；12/17 Arthur 回复客户所需左右手 SY-HRC10 一套的价格，并请确认价格与自行清关；未见回信",
+      "s": "报价/跟进",
+      "p": "P1",
+      "a": "等待客户确认价格与清关。",
+      "stage": "线索/需求",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "greatkhanadan · greatkhanadan@gmail.com",
+      "r": "巴基斯坦",
+      "e": "11/20 info@ 首封；12/17 Arthur 跟进，附家用与临床系列资料，询问偏好产品及个人或经销用途；未见回信",
+      "s": "跟进/资格",
+      "p": "P1",
+      "a": "等待客户回复偏好产品与用途。",
+      "stage": "线索/需求",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "Guillermo S. Paez · guillermosilvapaez@gmail.com",
+      "r": "待核实",
+      "e": "11/15 客户称购买的儿童右手 XS 手套一直未收到；12/11 Arthur 回复致歉，请提供购买渠道、订单号及下单姓名电话以便核查；未见回信",
+      "s": "售后/未收到货",
+      "p": "P1",
+      "a": "等待客户提供订单信息后核查物流。",
+      "stage": "售后",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "Maria Melnikova · maryraspopova@gmail.com",
+      "r": "待核实",
+      "e": "10/28 客户反馈设备单次训练时限及内部电机故障；12/11 Arthur 回复询问购买时间，说明保修期内可维修或更换；未见回信",
+      "s": "售后/故障",
+      "p": "P1",
+      "a": "等待客户提供购买时间以判断保修。",
+      "stage": "售后",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "Scoop / Ebrahim Mousa · technical@scoop-ksa.com",
+      "r": "沙特",
+      "e": "12/11 Arthur 确认在无法按对方要求定制的前提下是否仍来访；12/14 客户表示仍有兴趣、周五见面；12/18 客户已到上海，Arthur 回复改用 WhatsApp 沟通",
+      "s": "来访/OEM",
+      "p": "P1",
+      "a": "定制需求无法满足；来访后续以 Arthur 与客户的沟通结果为准。",
+      "stage": "合作评估",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "FRIMED / Karen Fried · karen.fried@frimed.cl",
+      "r": "智利",
+      "e": "10/22—10/28 经销合作多轮往来（含线上会议）；之后窗口内无新邮件",
+      "s": "经销/渠道",
+      "p": "P1",
+      "a": "回收会议后的采购意向，或标记暂缓。",
+      "stage": "合作评估",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    },
+    {
+      "n": "DMS Qatar · info@dmsqa.com",
+      "r": "卡塔尔",
+      "e": "9/22—9/24 AL NOOR 项目需求多轮往来，9/24 Arthur 最后回复；之后窗口内无新邮件",
+      "s": "项目/报价",
+      "p": "P1",
+      "a": "确认 AL NOOR 项目是否仍在推进，或标记暂缓。",
+      "stage": "线索/需求",
+      "owner": "孙楠飞",
+      "d": "2026-12-31",
+      "prob": "20%（待确认）"
+    }
+  ],
+  "action_queue": [
+    {
+      "title": "Ortopedia Ana · 墨西哥",
+      "priority": "P0",
+      "style": "risk",
+      "summary": "12/18 已确认 12/22（周二）北京时间 9:00 线上会议。",
+      "next": "会前准备助行外骨骼演示；会后记录型号、数量与下一步。"
+    },
+    {
+      "title": "Meditouch · 以色列",
+      "priority": "P0",
+      "style": "feasible",
+      "summary": "12/17 客户要求按 SKU 提供 PI、装箱单、IEC 证书、说明书、CE/FDA、EUDAMED；12/18 Arthur 回复将尽快准备。Arthur 本人跟进。",
+      "next": "以 Arthur 的准备进度为准。"
+    },
+    {
+      "title": "Medhelper · 摩尔多瓦",
+      "priority": "P0",
+      "style": "risk",
+      "summary": "备用康复手套 M/L 尺码争议，12/08 Arthur 说明 M/L 在 1—4 号箱后，邮件中未见客户回复。",
+      "next": "确认客户是否核对 1—4 号箱，必要时定补发方案。"
+    },
+    {
+      "title": "PFMS · 波兰/乌克兰",
+      "priority": "P0",
+      "style": "risk",
+      "summary": "12/03 询问 12/28 前能否交货及直发乌克兰；最后回复正文未能读取，之后无新邮件。",
+      "next": "核对 12/03 回复内容，确认交期与发货状态。"
+    },
+    {
+      "title": "Moovartes · 比利时",
+      "priority": "P1",
+      "style": "feasible",
+      "summary": "12/15 客户问 E12E 与 C10 手套是否相同；Arthur 当日已回复。",
+      "next": "核对回复内容，等待下单。"
+    },
+    {
+      "title": "MASTER FAR · 阿根廷",
+      "priority": "P1",
+      "style": "feasible",
+      "summary": "12/10 已附价目表逐项回复独家、ANMAT 等问题。",
+      "next": "等待客户反馈。"
+    },
+    {
+      "title": "Idea Medicals · 巴基斯坦",
+      "priority": "P1",
+      "style": "feasible",
+      "summary": "原招标已截止；12/16 已发目录与证书，客户另有康复项目。",
+      "next": "等待客户选定型号。"
+    },
+    {
+      "title": "尼泊尔 Golden Globe",
+      "priority": "P1",
+      "style": "feasible",
+      "summary": "12/14 已回复独家条件与注册问题。",
+      "next": "等待客户回复首选型号与注册要求。"
+    },
+    {
+      "title": "售后：Guillermo、Maria",
+      "priority": "P1",
+      "style": "feasible",
+      "summary": "12/11 已分别回复，请客户提供订单信息或购买时间。",
+      "next": "等待客户信息后核查。"
+    }
+  ],
+  "management_notes": [
+    {
+      "tag": "收口",
+      "text": "窗口内已发 188 封、外部来信 136 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。"
+    },
+    {
+      "tag": "聚焦",
+      "text": "12/06—12/20 有新往来的客户线程 36 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等。"
+    },
+    {
+      "tag": "首封",
+      "text": "Idea Medicals 与 Lucas Azaro 的 12 月回复中，Arthur 都说明其 info@ 询盘此前被延误；Lucas 一方 12/18 回复“CANCELAR”。首封延误会影响后续转化。"
+    },
+    {
+      "tag": "证据",
+      "text": "Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取，结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。"
+    },
+    {
+      "tag": "老化",
+      "text": "27 个客户曾来信的线程超过 30 天无回音（如 FRIMED、DMS、UBH、Shimato），需回收结果或标记暂缓。"
+    },
+    {
+      "tag": "口径",
+      "text": "PIU、CARE ZONE、Deaam、KIO MED、AELO GRUP 等已按截至 12/20 的已确认口径处理，不列入 Arthur 待办。"
+    }
+  ]
+};
+    const data = DASH.table_rows;
+    const queueData = DASH.action_queue;
+    const AS_OF = "2026-12-20";
+    const DONE_KEY = "arthur_dash_20261220_done";
+    const rowsEl = document.querySelector("#rows");
+    const cardsEl = document.querySelector("#cards");
+    const search = document.querySelector("#q");
+    const stageSelect = document.querySelector("#stage");
+    const regionSelect = document.querySelector("#region");
+    const countEl = document.querySelector("#count");
+    const toastEl = document.querySelector("#toast");
+    let priority = "all";
+    let stage = "all";
+    let region = "all";
+    let sortKey = "";
+    let sortDir = 1;
+    let highlight = "";
+    let toastTimer = 0;
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[ch]);
+    }
+
+    function splitName(full) {
+      const parts = String(full).split(" · ");
+      return {
+        name: parts[0] || full,
+        email: parts[1] || ""
+      };
+    }
+
+    function daysUntil(dateStr) {
+      const start = new Date(AS_OF + "T00:00:00+08:00");
+      const end = new Date(dateStr + "T00:00:00+08:00");
+      return Math.round((end - start) / 86400000);
+    }
+
+    function dueBadge(dateStr) {
+      const days = daysUntil(dateStr);
+      const short = dateStr.slice(5).replace("-", "/");
+      let cls = "due-later";
+      if (days <= 2) cls = "due-urgent";
+      else if (days <= 4) cls = "due-soon";
+      const label = days === 0 ? "今天" : days + "天后";
+      return `<span class="due ${cls}">${esc(short)}<small>${esc(label)}</small></span>`;
+    }
+
+    function hay(row) {
+      return [row.n, row.r, row.e, row.s, row.p, row.a, row.stage, row.owner, row.d, row.prob].join(" ").toLowerCase();
+    }
+
+    function visible() {
+      const q = (search.value || "").trim().toLowerCase();
+      let list = data.filter((row) => {
+        const priorityOk = priority === "all" || row.p === priority;
+        const stageOk = stage === "all" || row.stage === stage;
+        const regionOk = region === "all" || row.r === region;
+        const textOk = !q || hay(row).includes(q);
+        return priorityOk && stageOk && regionOk && textOk;
+      });
+      if (sortKey) {
+        list = [...list].sort((a, b) => String(a[sortKey]).localeCompare(String(b[sortKey]), "zh") * sortDir);
+      }
+      return list;
+    }
+
+    function copyButton(email) {
+      if (!email) return "";
+      return `<button class="copy" type="button" data-email="${esc(email)}">复制邮箱</button>`;
+    }
+
+    function renderTable(list) {
+      if (!list.length) {
+        rowsEl.innerHTML = `<tr><td class="empty" colspan="8">无匹配记录</td></tr>`;
+        cardsEl.innerHTML = `<div class="empty">无匹配记录</div>`;
+        return;
+      }
+      rowsEl.innerHTML = list.map((row) => {
+        const person = splitName(row.n);
+        const mark = highlight && row.n.includes(highlight) ? " highlight" : "";
+        return `<tr class="${mark}" data-name="${esc(person.name)}">
+          <td class="cust"><strong>${esc(person.name)}</strong><small>${esc(person.email)}</small>${copyButton(person.email)}</td>
+          <td>${esc(row.r)}</td>
+          <td>${esc(row.e)}</td>
+          <td><span class="pill stage">${esc(row.stage)}</span></td>
+          <td><span class="pill type">${esc(row.s)}</span></td>
+          <td><span class="pill ${esc(row.p).toLowerCase()}">${esc(row.p)}</span></td>
+          <td>${esc(row.a)}<br><small>${esc(row.owner)} · ${esc(row.prob)}</small></td>
+          <td>${dueBadge(row.d)}</td>
+        </tr>`;
+      }).join("");
+      cardsEl.innerHTML = list.map((row) => {
+        const person = splitName(row.n);
+        const mark = highlight && row.n.includes(highlight) ? " highlight" : "";
+        return `<article class="mcard${mark}" data-name="${esc(person.name)}">
+          <div class="mhead"><strong>${esc(person.name)}</strong><span class="pill ${esc(row.p).toLowerCase()}">${esc(row.p)}</span></div>
+          <div class="pills">
+            <span class="pill stage">${esc(row.r)}</span>
+            <span class="pill stage">${esc(row.stage)}</span>
+            <span class="pill type">${esc(row.s)}</span>
+            ${dueBadge(row.d)}
+          </div>
+          <p>${esc(row.e)}</p>
+          <p><strong>下一动作：</strong>${esc(row.a)}</p>
+          <p><small>${esc(person.email)} · ${esc(row.owner)} · ${esc(row.prob)}</small></p>
+          ${copyButton(person.email)}
+        </article>`;
+      }).join("");
+    }
+
+    function setActive(selector, attr, value) {
+      document.querySelectorAll(selector).forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset[attr] === value);
+      });
+    }
+
+    function updateSortIndicators() {
+      document.querySelectorAll("th[data-sort]").forEach((th) => {
+        const active = th.dataset.sort === sortKey;
+        th.classList.toggle("active", active);
+        th.querySelector(".sort-ind").textContent = active ? (sortDir === 1 ? "▲" : "▼") : "";
+      });
+    }
+
+    function render() {
+      const list = visible();
+      countEl.textContent = "显示 " + list.length + " / " + data.length + " 条";
+      renderTable(list);
+      updateSortIndicators();
+      setActive("[data-filter]", "filter", priority);
+      document.querySelectorAll("[data-stage-bar]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.stageBar === stage);
+      });
+      document.querySelectorAll("[data-region-bar]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.regionBar === region);
+      });
+      document.querySelectorAll("[data-priority-bar]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.priorityBar === priority);
+      });
+    }
+
+    function fillSelect(select, allLabel, values) {
+      select.innerHTML = `<option value="all">${allLabel}</option>` + values.map((value) => `<option value="${esc(value)}">${esc(value)}</option>`).join("");
+    }
+
+    function countBy(key) {
+      const map = new Map();
+      data.forEach((row) => map.set(row[key], (map.get(row[key]) || 0) + 1));
+      return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh"));
+    }
+
+    function renderOverview() {
+      const p0 = data.filter((row) => row.p === "P0").length;
+      const p1 = data.filter((row) => row.p === "P1").length;
+      const circ = 2 * Math.PI * 15.5;
+      const donut = document.querySelector("#donut-p0");
+      donut.setAttribute("stroke-dasharray", `${(p0 / data.length) * circ} ${circ}`);
+      document.querySelector("#priority-legend").innerHTML = [
+        ["P0", p0, "p0"],
+        ["P1", p1, "p1"]
+      ].map(([label, count, cls]) => `<button type="button" data-priority-bar="${label}"><span class="pill ${cls}">${label}</span><strong>${count}</strong></button>`).join("");
+
+      const maxStage = Math.max(...countBy("stage").map((item) => item[1]));
+      document.querySelector("#stage-bars").innerHTML = countBy("stage").map(([label, count]) => `
+        <button class="bar" type="button" data-stage-bar="${esc(label)}">
+          <span>${esc(label)}</span>
+          <span class="track"><i style="width:${(count / maxStage) * 100}%"></i></span>
+          <b>${count}</b>
+        </button>`).join("");
+
+      const maxRegion = Math.max(...countBy("r").map((item) => item[1]));
+      document.querySelector("#region-bars").innerHTML = countBy("r").map(([label, count]) => `
+        <button class="bar" type="button" data-region-bar="${esc(label)}">
+          <span>${esc(label)}</span>
+          <span class="track"><i style="width:${(count / maxRegion) * 100}%"></i></span>
+          <b>${count}</b>
+        </button>`).join("");
+    }
+
+    function queueMatch(item) {
+      if (item.title.startsWith("售后")) return { stage: "售后" };
+      const key = item.title.split(" · ")[0].replace("尼泊尔 ", "");
+      return { query: key };
+    }
+
+    function loadDone() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(DONE_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveDone(ids) {
+      localStorage.setItem(DONE_KEY, JSON.stringify(ids));
+    }
+
+    function renderQueue() {
+      const done = new Set(loadDone());
+      document.querySelector("#done-count").textContent = "已勾 " + done.size + "/9";
+      document.querySelector("#queue").innerHTML = queueData.map((item, index) => {
+        const id = "q" + index;
+        const checked = done.has(id) ? " checked" : "";
+        const doneCls = done.has(id) ? " done" : "";
+        const pill = item.priority === "P0" ? "p0" : "p1";
+        return `<div class="item clickable ${esc(item.style)}${doneCls}" data-queue="${id}">
+          <div class="qhead">
+            <input type="checkbox" data-done="${id}"${checked} aria-label="标记已处理">
+            <div><strong>${esc(item.title)}</strong> <span class="pill ${pill}">${esc(item.priority)}</span></div>
+          </div>
+          <p>${esc(item.summary)} 下一步：${esc(item.next)}</p>
+        </div>`;
+      }).join("");
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1400);
+    }
+
+    async function copyEmail(email) {
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (err) {
+        const area = document.createElement("textarea");
+        area.value = email;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      showToast("已复制");
+    }
+
+    function resetFilters() {
+      priority = "all";
+      stage = "all";
+      region = "all";
+      highlight = "";
+      search.value = "";
+      stageSelect.value = "all";
+      regionSelect.value = "all";
+      render();
+    }
+
+    function exportCsv() {
+      const list = visible();
+      const header = ["客户/联系人", "地区", "当前邮件证据", "销售阶段", "业务类型", "优先级", "下一动作", "负责人", "截止日期", "预估概率"];
+      const lines = [header.join(",")].concat(list.map((row) => [
+        row.n, row.r, row.e, row.stage, row.s, row.p, row.a, row.owner, row.d, row.prob
+      ].map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")));
+      const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "arthur-dashboard-20261220.csv";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function jumpToCustomer(item) {
+      const match = queueMatch(item);
+      resetFilters();
+      if (match.stage) {
+        stage = match.stage;
+        stageSelect.value = match.stage;
+        highlight = "Guillermo";
+      } else {
+        search.value = match.query;
+        highlight = match.query;
+      }
+      render();
+      document.querySelector("#customer-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    fillSelect(stageSelect, "全部阶段", [...new Set(data.map((row) => row.stage))]);
+    fillSelect(regionSelect, "全部地区", [...new Set(data.map((row) => row.r))]);
+    renderOverview();
+    renderQueue();
+    render();
+
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        priority = btn.dataset.filter;
+        highlight = "";
+        render();
+      };
+    });
+    stageSelect.addEventListener("change", () => {
+      stage = stageSelect.value;
+      highlight = "";
+      render();
+    });
+    regionSelect.addEventListener("change", () => {
+      region = regionSelect.value;
+      highlight = "";
+      render();
+    });
+    search.addEventListener("input", () => {
+      highlight = "";
+      render();
+    });
+    document.querySelector("#reset").onclick = resetFilters;
+    document.querySelector("#export").onclick = exportCsv;
+    document.querySelector("#reset-done").onclick = () => {
+      saveDone([]);
+      renderQueue();
+    };
+    document.querySelectorAll("th[data-sort]").forEach((th) => {
+      th.onclick = () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) sortDir *= -1;
+        else {
+          sortKey = key;
+          sortDir = 1;
+        }
+        render();
+      };
+    });
+    document.querySelector("#priority-legend").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-priority-bar]");
+      if (!btn) return;
+      priority = priority === btn.dataset.priorityBar ? "all" : btn.dataset.priorityBar;
+      highlight = "";
+      render();
+    });
+    document.querySelector("#stage-bars").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-stage-bar]");
+      if (!btn) return;
+      stage = stage === btn.dataset.stageBar ? "all" : btn.dataset.stageBar;
+      stageSelect.value = stage;
+      highlight = "";
+      render();
+    });
+    document.querySelector("#region-bars").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-region-bar]");
+      if (!btn) return;
+      region = region === btn.dataset.regionBar ? "all" : btn.dataset.regionBar;
+      regionSelect.value = region;
+      highlight = "";
+      render();
+    });
+    document.body.addEventListener("click", (event) => {
+      const copy = event.target.closest("[data-email]");
+      if (copy) {
+        event.preventDefault();
+        copyEmail(copy.dataset.email);
+      }
+    });
+    document.querySelector("#queue").addEventListener("click", (event) => {
+      const box = event.target.closest("[data-done]");
+      if (box) {
+        event.stopPropagation();
+        return;
+      }
+      const card = event.target.closest("[data-queue]");
+      if (!card) return;
+      const index = Number(card.dataset.queue.slice(1));
+      jumpToCustomer(queueData[index]);
+    });
+    document.querySelector("#queue").addEventListener("change", (event) => {
+      const box = event.target.closest("[data-done]");
+      if (!box) return;
+      const ids = new Set(loadDone());
+      if (box.checked) ids.add(box.dataset.done);
+      else ids.delete(box.dataset.done);
+      saveDone([...ids]);
+      renderQueue();
+    });
+  </script>
+</body>
+</html>
