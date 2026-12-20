@@ -277,6 +277,50 @@
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .empty { color: var(--muted); padding: 18px 8px; }
+
+    .volume {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .volume h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 700; }
+    .volume-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .volume-legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    .vol-received { background: var(--blue); }
+    .vol-sent { background: #7aa2ea; }
+    .volume-grid { display: grid; gap: 10px; }
+    .volume-row {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+    .volume-month { font-size: 12px; color: var(--ink); font-weight: 650; }
+    .volume-pair { display: grid; gap: 4px; }
+    .volume-bar {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) 28px;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .volume-bar .track i.sent { background: #7aa2ea; }
+    .volume-total { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
     @media (max-width: 1100px) {
       .viz { grid-template-columns: 1fr; }
       .layout { grid-template-columns: 1fr; }
@@ -295,6 +339,7 @@
       .cards { display: grid; }
       .count { margin-left: 0; width: 100%; }
       .toolbar input { min-width: 100%; }
+      .volume-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -308,15 +353,15 @@
       <div class="meta">
         <div class="chips">
           <span class="chip">2026/09/20—12/20</span>
-          <span class="chip">截至 12/18 18:21</span>
+          <span class="chip">截至 12/20 12:09</span>
         </div>
         <details class="scope">
           <summary>数据口径与来源</summary>
           <p>来源：arthur@syrebo.com 收件箱、已发送与客户归档文件夹</p>
           <p>口径：邮件线程筛查，不等同于唯一客户或已成交订单；已结合截至 12/20 的已确认口径排除非本人归属与已关闭垃圾线索</p>
           <p>最新证据：2026/12/20</p>
-          <p>生成时间：2026-12-20 (UTC+8)</p>
-          <p>邮箱最新邮件：2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件</p>
+          <p>生成时间：2026-12-20 13:20 (UTC+8)</p>
+          <p>邮箱最新邮件：2026/12/20 12:09（UTC+8）</p>
         </details>
       </div>
     </header>
@@ -324,12 +369,12 @@
     <section class="kpi-grid" aria-label="核心指标">
         <article class="card kpi">
           <div class="label">窗口邮件</div>
-          <div class="value">324</div>
-          <div class="hint">收件 136｜已发 188</div>
+          <div class="value">325</div>
+          <div class="hint">收件 137｜已发 188</div>
         </article>
         <article class="card kpi">
           <div class="label">业务型记录</div>
-          <div class="value">401</div>
+          <div class="value">403</div>
           <div class="hint">含 info@ 首封抄送与内部转发，不含草稿、广告与系统通知</div>
         </article>
         <article class="card kpi">
@@ -344,7 +389,7 @@
         </article>
         <article class="card kpi">
           <div class="label">最新业务证据</div>
-          <div class="value">36</div>
+          <div class="value">37</div>
           <div class="hint">12/06—12/20 有新往来的客户线程</div>
         </article>
     </section>
@@ -374,11 +419,21 @@
           <div class="hint">客户曾来信、超过30天无回音，需回收结果或淘汰</div>
         </article>
       </div>
+      <div class="volume" aria-label="邮件量">
+        <h3>邮件量</h3>
+        <p class="note">按邮件日期（UTC+8）统计外部客户来信与已发邮件。</p>
+        <div class="volume-legend">
+          <span><i class="vol-received"></i>收件</span>
+          <span><i class="vol-sent"></i>已发</span>
+        </div>
+        <div class="volume-grid" id="volume-bars"></div>
+        <p class="volume-total" id="volume-total"></p>
+      </div>
     </section>
 
     <section class="panel">
       <h2>客户结构一览</h2>
-      <p class="note">按当前 17 条客户明细动态汇总。点击优先级、阶段或地区可直接筛选下方列表。</p>
+      <p class="note">按当前 18 条客户明细动态汇总。点击优先级、阶段或地区可直接筛选下方列表。</p>
       <div class="viz">
         <div>
           <h3>优先级</h3>
@@ -415,7 +470,7 @@
             <input id="q" type="search" placeholder="搜索客户、阶段、优先级或内容" aria-label="搜索客户、阶段、优先级或内容">
             <button id="reset" type="button">清空筛选</button>
             <button id="export" type="button">导出当前筛选 CSV</button>
-            <div class="count" id="count">显示 17 / 17 条</div>
+            <div class="count" id="count">显示 18 / 18 条</div>
           </div>
           <div class="tablewrap">
             <table>
@@ -441,7 +496,7 @@
         <section class="panel">
           <h2>本周行动队列</h2>
           <div class="queue-tools">
-            <span id="done-count">已勾 0/9</span>
+            <span id="done-count">已勾 0/10</span>
             <button id="reset-done" type="button">重置勾选</button>
           </div>
           <div class="queue" id="queue"></div>
@@ -451,11 +506,11 @@
           <div class="queue">
           <div class="item">
             <span class="pill stage">收口</span>
-            <p>窗口内已发 188 封、外部来信 136 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。</p>
+            <p>窗口内已发 188 封、外部来信 137 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。</p>
           </div>
           <div class="item">
             <span class="pill stage">聚焦</span>
-            <p>12/06—12/20 有新往来的客户线程 36 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等。</p>
+            <p>12/06—12/20 有新往来的客户线程 37 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等；12/20 新增 Flora Group（卡塔尔）索取目录与 CE 证书。</p>
           </div>
           <div class="item">
             <span class="pill stage">首封</span>
@@ -463,7 +518,7 @@
           </div>
           <div class="item">
             <span class="pill stage">证据</span>
-            <p>Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取，结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。</p>
+            <p>Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取（Moovartes 回复仅含图片），结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。</p>
           </div>
           <div class="item">
             <span class="pill stage">老化</span>
@@ -473,381 +528,439 @@
             <span class="pill stage">口径</span>
             <p>PIU、CARE ZONE、Deaam、KIO MED、AELO GRUP 等已按截至 12/20 的已确认口径处理，不列入 Arthur 待办。</p>
           </div>
+          <div class="item">
+            <span class="pill stage">草稿</span>
+            <p>12/20 草稿箱新增 20 封圣诞 B 端问候草稿（09:35—09:37），尚未发送，不计入已发邮件与线程指标。</p>
+          </div>
           </div>
         </section>
       </aside>
     </div>
-    <div class="foot">公开 GitHub 看板：包含客户名称、联系人邮箱、订单、物流、售后和项目细节。邮件证据不代表最终成交或完成；财务、CRM、物流和法规结果需回源复核。建议每周更新销售阶段、金额、概率、负责人、下一动作、截止日期和失单原因。数据最新邮件证据截至 2026/12/20，邮箱最新邮件为 2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件。</div>
+    <div class="foot">公开 GitHub 看板：包含客户名称、联系人邮箱、订单、物流、售后和项目细节。邮件证据不代表最终成交或完成；财务、CRM、物流和法规结果需回源复核。建议每周更新销售阶段、金额、概率、负责人、下一动作、截止日期和失单原因。数据最新邮件证据截至 2026/12/20，邮箱最新邮件为 2026/12/20 12:09（UTC+8）。</div>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const DASH = {
-  "meta": {
-    "title": "Arthur 邮件客户工作看板｜孙楠飞",
-    "subtitle": "近三个月客户、订单、项目与待办的管理检查",
-    "date_range": "2026/09/20—12/20",
-    "latest_evidence_date": "2026/12/20",
-    "source": "arthur@syrebo.com 收件箱、已发送与客户归档文件夹",
-    "scope_note": "口径：邮件线程筛查，不等同于唯一客户或已成交订单；已结合截至 12/20 的已确认口径排除非本人归属与已关闭垃圾线索",
-    "generated_at": "2026-12-20 (UTC+8)",
-    "mailbox_latest_message": "2026/12/18 18:21（UTC+8），12/19—12/20 邮箱无新邮件"
-  },
-  "top_metrics": [
-    {
-      "key": "window_emails",
-      "label": "窗口邮件",
-      "value": "324",
-      "hint": "收件 136｜已发 188"
-    },
-    {
-      "key": "business_records",
-      "label": "业务型记录",
-      "value": "401",
-      "hint": "含 info@ 首封抄送与内部转发，不含草稿、广告与系统通知"
-    },
-    {
-      "key": "p0_count",
-      "label": "重点 P0",
-      "value": "4",
-      "hint": "会议、进口资料、售后尺码与交期"
-    },
-    {
-      "key": "open_loop_threads",
-      "label": "待闭环线程",
-      "value": "41",
-      "hint": "客户曾来信、我方最后发出后未见回音"
-    },
-    {
-      "key": "latest_evidence",
-      "label": "最新业务证据",
-      "value": "36",
-      "hint": "12/06—12/20 有新往来的客户线程"
-    }
-  ],
-  "overview_metrics": [
-    {
-      "key": "effective_opportunities",
-      "label": "有效商机",
-      "value": "12",
-      "hint": "集中在 Ortopedia Ana/Meditouch/MASTER FAR/Idea Medicals/PFMS/Medhelper 等"
-    },
-    {
-      "key": "must_act_7d",
-      "label": "7天内必须动作",
-      "value": "4",
-      "hint": "P0 项目逐条收口"
-    },
-    {
-      "key": "outbound_pending_recovery",
-      "label": "外发待回收",
-      "value": "99",
-      "hint": "最后一封为我方发出的客户线程；不能用发送量代替推进"
-    },
-    {
-      "key": "aging_risk",
-      "label": "老化风险",
-      "value": "27",
-      "hint": "客户曾来信、超过30天无回音，需回收结果或淘汰"
-    }
-  ],
-  "table_rows": [
-    {
-      "n": "Ortopedia Ana / Evelyn Martinez · aux.comprasortopediaana@gmail.com",
-      "r": "墨西哥",
-      "e": "12/16 Arthur 补发 SY-EW02、SY-EW02C 资料并报价；12/17—18 双方确认线上会议，12/18 Arthur 确认周二（12/22）北京时间 9:00 并发送会议信息",
-      "s": "经销/视频演示",
-      "p": "P0",
-      "a": "12/22 9:00 线上会议：演示适合行动不便老年人的助行外骨骼，会后记录型号意向、数量与下一步。",
-      "stage": "合作评估",
-      "owner": "孙楠飞",
-      "d": "2026-12-22",
-      "prob": "50%（待确认）"
-    },
-    {
-      "n": "Meditouch / Avraham Cohen、Moshe Druker · avraham@meditouch.co.il",
-      "r": "以色列",
-      "e": "12/13 客户列出首批拟进口系统；12/14 Arthur 回复首单方案；12/17 客户要求提供进口所需资料（PI 含 SKU 与 HS 编码、装箱单、IEC 60601 证书、说明书与技术规格、CE/FDA、EUDAMED），12/18 Arthur 回复将尽快准备",
-      "s": "订单/进口资料",
-      "p": "P0",
-      "a": "Arthur 本人跟进中：按客户要求准备并按 SKU 整理进口资料。",
-      "stage": "商务/订单",
-      "owner": "孙楠飞",
-      "d": "2026-12-24",
-      "prob": "50%（待确认）"
-    },
-    {
-      "n": "Medhelper / Adrian Turcan · medhelper.md@gmail.com",
-      "r": "摩尔多瓦",
-      "e": "12/04、12/07 客户称收到的备用康复手套缺 M、L 码；12/07、12/08 Arthur 说明装箱顺序与发票不同，M/L 在 1—4 号箱；之后邮件中未见客户回复",
-      "s": "售后/尺码",
-      "p": "P0",
-      "a": "确认客户是否已核对 1—4 号箱；若确缺 M/L，给出补发或更换方案。",
-      "stage": "商务/订单",
-      "owner": "孙楠飞",
-      "d": "2026-12-24",
-      "prob": "50%（待确认）"
-    },
-    {
-      "n": "PFMS / Dorota Kopińska · dk@pfms.com.pl",
-      "r": "波兰（交货乌克兰）",
-      "e": "12/03 紧急询价下肢康复设备，要求 12/28 前交货、问能否直发乌克兰；Arthur 12/03 23:24 最后回复（正文未能读取）；之后无新邮件",
-      "s": "报价/交期",
-      "p": "P0",
-      "a": "核对 12/03 回复是否已回答交期与报价；12/28 交期临近，确认订单与发货状态。",
-      "stage": "需求/报价",
-      "owner": "孙楠飞",
-      "d": "2026-12-24",
-      "prob": "50%（待确认）"
-    },
-    {
-      "n": "Moovartes / Sophie Petit · sophie@moovartes.com",
-      "r": "比利时",
-      "e": "12/08 Arthur 报备用手套可按个订、康复手套与数据手套单价；12/15 客户问 SY-HRE12E 与 SY-HRC10 的手套是否相同、为何需指定机型；Arthur 12/15 21:30 已回复（正文未能读取）",
-      "s": "配件/复购",
-      "p": "P1",
-      "a": "核对 12/15 回复是否说明两种手套的适用机型，等待客户下单。",
-      "stage": "商务/订单",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "50%（待确认）"
-    },
-    {
-      "n": "MASTER FAR SRL / Bárbara Bustamante · bbustamante@masterfar.com.ar",
-      "r": "阿根廷",
-      "e": "12/09 客户就 2027 新业务部门详询经销价、MOQ、独家、ANMAT 注册与租赁模式；12/10 Arthur 附价目表逐项回复；之后未见客户回信",
-      "s": "经销/独家",
-      "p": "P1",
-      "a": "留意客户对价目表与独家条件的反馈；独家条款须另行批准。",
-      "stage": "合作评估",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "Idea Medicals / Muhammad Khalil · khalil@ideamedicals.com",
-      "r": "巴基斯坦",
-      "e": "12/16 Arthur 回复并推荐 SY-HR08E；客户同日回复原手部康复系统招标已截止，但另有理疗康复项目，索要完整目录与证书，并称有 DRAP 注册团队；12/16 Arthur 发送目录、对比表与证书",
-      "s": "经销/注册",
-      "p": "P1",
-      "a": "等待客户从目录中选定后续项目型号。",
-      "stage": "合作评估",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "Golden Globe International / Bishwa Shakya · shakya.bishwa@gmail.com",
-      "r": "尼泊尔",
-      "e": "12/12 客户希望成为独家经销商，索要独家协议草稿、目录与经销价；12/14 Arthur 说明临床款独家需年度承诺、家用款不给独家，并询问当地注册要求；之后未见回信",
-      "s": "经销/独家",
-      "p": "P1",
-      "a": "等待客户回复首选型号、渠道类型与注册要求。",
-      "stage": "合作评估",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "IME SAS / Equipo de Compras · proveedores@i-me.com.co",
-      "r": "哥伦比亚",
-      "e": "11/06—11/11 围绕哥伦比亚销售证明、授权函与价目表往来；12/11 Arthur 按 WhatsApp 沟通重发 11/11 邮件；之后未见邮件回复",
-      "s": "经销/资料",
-      "p": "P1",
-      "a": "留意邮件或 WhatsApp 反馈。",
-      "stage": "合作评估",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "Sheila · sheilavieira251979@gmail.com",
-      "r": "巴西",
-      "e": "11/29 官网留言咨询助行康复；11/30 info@ 首封；12/15 Arthur 跟进并附助行外骨骼资料，询问个人用户或经销商身份；未见回信",
-      "s": "跟进/资格",
-      "p": "P1",
-      "a": "等待客户回复用途。",
-      "stage": "线索/需求",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "cielo · cielo_gvl04@hotmail.com",
-      "r": "墨西哥",
-      "e": "11/23 info@ 首封；12/17 Arthur 回复客户所需左右手 SY-HRC10 一套的价格，并请确认价格与自行清关；未见回信",
-      "s": "报价/跟进",
-      "p": "P1",
-      "a": "等待客户确认价格与清关。",
-      "stage": "线索/需求",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "greatkhanadan · greatkhanadan@gmail.com",
-      "r": "巴基斯坦",
-      "e": "11/20 info@ 首封；12/17 Arthur 跟进，附家用与临床系列资料，询问偏好产品及个人或经销用途；未见回信",
-      "s": "跟进/资格",
-      "p": "P1",
-      "a": "等待客户回复偏好产品与用途。",
-      "stage": "线索/需求",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "Guillermo S. Paez · guillermosilvapaez@gmail.com",
-      "r": "待核实",
-      "e": "11/15 客户称购买的儿童右手 XS 手套一直未收到；12/11 Arthur 回复致歉，请提供购买渠道、订单号及下单姓名电话以便核查；未见回信",
-      "s": "售后/未收到货",
-      "p": "P1",
-      "a": "等待客户提供订单信息后核查物流。",
-      "stage": "售后",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "Maria Melnikova · maryraspopova@gmail.com",
-      "r": "待核实",
-      "e": "10/28 客户反馈设备单次训练时限及内部电机故障；12/11 Arthur 回复询问购买时间，说明保修期内可维修或更换；未见回信",
-      "s": "售后/故障",
-      "p": "P1",
-      "a": "等待客户提供购买时间以判断保修。",
-      "stage": "售后",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "Scoop / Ebrahim Mousa · technical@scoop-ksa.com",
-      "r": "沙特",
-      "e": "12/11 Arthur 确认在无法按对方要求定制的前提下是否仍来访；12/14 客户表示仍有兴趣、周五见面；12/18 客户已到上海，Arthur 回复改用 WhatsApp 沟通",
-      "s": "来访/OEM",
-      "p": "P1",
-      "a": "定制需求无法满足；来访后续以 Arthur 与客户的沟通结果为准。",
-      "stage": "合作评估",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "FRIMED / Karen Fried · karen.fried@frimed.cl",
-      "r": "智利",
-      "e": "10/22—10/28 经销合作多轮往来（含线上会议）；之后窗口内无新邮件",
-      "s": "经销/渠道",
-      "p": "P1",
-      "a": "回收会议后的采购意向，或标记暂缓。",
-      "stage": "合作评估",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    },
-    {
-      "n": "DMS Qatar · info@dmsqa.com",
-      "r": "卡塔尔",
-      "e": "9/22—9/24 AL NOOR 项目需求多轮往来，9/24 Arthur 最后回复；之后窗口内无新邮件",
-      "s": "项目/报价",
-      "p": "P1",
-      "a": "确认 AL NOOR 项目是否仍在推进，或标记暂缓。",
-      "stage": "线索/需求",
-      "owner": "孙楠飞",
-      "d": "2026-12-31",
-      "prob": "20%（待确认）"
-    }
-  ],
-  "action_queue": [
-    {
-      "title": "Ortopedia Ana · 墨西哥",
-      "priority": "P0",
-      "style": "risk",
-      "summary": "12/18 已确认 12/22（周二）北京时间 9:00 线上会议。",
-      "next": "会前准备助行外骨骼演示；会后记录型号、数量与下一步。"
-    },
-    {
-      "title": "Meditouch · 以色列",
-      "priority": "P0",
-      "style": "feasible",
-      "summary": "12/17 客户要求按 SKU 提供 PI、装箱单、IEC 证书、说明书、CE/FDA、EUDAMED；12/18 Arthur 回复将尽快准备。Arthur 本人跟进。",
-      "next": "以 Arthur 的准备进度为准。"
-    },
-    {
-      "title": "Medhelper · 摩尔多瓦",
-      "priority": "P0",
-      "style": "risk",
-      "summary": "备用康复手套 M/L 尺码争议，12/08 Arthur 说明 M/L 在 1—4 号箱后，邮件中未见客户回复。",
-      "next": "确认客户是否核对 1—4 号箱，必要时定补发方案。"
-    },
-    {
-      "title": "PFMS · 波兰/乌克兰",
-      "priority": "P0",
-      "style": "risk",
-      "summary": "12/03 询问 12/28 前能否交货及直发乌克兰；最后回复正文未能读取，之后无新邮件。",
-      "next": "核对 12/03 回复内容，确认交期与发货状态。"
-    },
-    {
-      "title": "Moovartes · 比利时",
-      "priority": "P1",
-      "style": "feasible",
-      "summary": "12/15 客户问 E12E 与 C10 手套是否相同；Arthur 当日已回复。",
-      "next": "核对回复内容，等待下单。"
-    },
-    {
-      "title": "MASTER FAR · 阿根廷",
-      "priority": "P1",
-      "style": "feasible",
-      "summary": "12/10 已附价目表逐项回复独家、ANMAT 等问题。",
-      "next": "等待客户反馈。"
-    },
-    {
-      "title": "Idea Medicals · 巴基斯坦",
-      "priority": "P1",
-      "style": "feasible",
-      "summary": "原招标已截止；12/16 已发目录与证书，客户另有康复项目。",
-      "next": "等待客户选定型号。"
-    },
-    {
-      "title": "尼泊尔 Golden Globe",
-      "priority": "P1",
-      "style": "feasible",
-      "summary": "12/14 已回复独家条件与注册问题。",
-      "next": "等待客户回复首选型号与注册要求。"
-    },
-    {
-      "title": "售后：Guillermo、Maria",
-      "priority": "P1",
-      "style": "feasible",
-      "summary": "12/11 已分别回复，请客户提供订单信息或购买时间。",
-      "next": "等待客户信息后核查。"
-    }
-  ],
-  "management_notes": [
-    {
-      "tag": "收口",
-      "text": "窗口内已发 188 封、外部来信 136 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。"
-    },
-    {
-      "tag": "聚焦",
-      "text": "12/06—12/20 有新往来的客户线程 36 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等。"
-    },
-    {
-      "tag": "首封",
-      "text": "Idea Medicals 与 Lucas Azaro 的 12 月回复中，Arthur 都说明其 info@ 询盘此前被延误；Lucas 一方 12/18 回复“CANCELAR”。首封延误会影响后续转化。"
-    },
-    {
-      "tag": "证据",
-      "text": "Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取，结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。"
-    },
-    {
-      "tag": "老化",
-      "text": "27 个客户曾来信的线程超过 30 天无回音（如 FRIMED、DMS、UBH、Shimato），需回收结果或标记暂缓。"
-    },
-    {
-      "tag": "口径",
-      "text": "PIU、CARE ZONE、Deaam、KIO MED、AELO GRUP 等已按截至 12/20 的已确认口径处理，不列入 Arthur 待办。"
-    }
-  ]
-};
+      "meta": {
+        "title": "Arthur 邮件客户工作看板｜孙楠飞",
+        "subtitle": "近三个月客户、订单、项目与待办的管理检查",
+        "date_range": "2026/09/20—12/20",
+        "latest_evidence_date": "2026/12/20",
+        "source": "arthur@syrebo.com 收件箱、已发送与客户归档文件夹",
+        "scope_note": "口径：邮件线程筛查，不等同于唯一客户或已成交订单；已结合截至 12/20 的已确认口径排除非本人归属与已关闭垃圾线索",
+        "generated_at": "2026-12-20 13:20 (UTC+8)",
+        "mailbox_latest_message": "2026/12/20 12:09（UTC+8）"
+      },
+      "top_metrics": [
+        {
+          "key": "window_emails",
+          "label": "窗口邮件",
+          "value": "325",
+          "hint": "收件 137｜已发 188"
+        },
+        {
+          "key": "business_records",
+          "label": "业务型记录",
+          "value": "403",
+          "hint": "含 info@ 首封抄送与内部转发，不含草稿、广告与系统通知"
+        },
+        {
+          "key": "p0_count",
+          "label": "重点 P0",
+          "value": "4",
+          "hint": "会议、进口资料、售后尺码与交期"
+        },
+        {
+          "key": "open_loop_threads",
+          "label": "待闭环线程",
+          "value": "41",
+          "hint": "客户曾来信、我方最后发出后未见回音"
+        },
+        {
+          "key": "latest_evidence",
+          "label": "最新业务证据",
+          "value": "37",
+          "hint": "12/06—12/20 有新往来的客户线程"
+        }
+      ],
+      "overview_metrics": [
+        {
+          "key": "effective_opportunities",
+          "label": "有效商机",
+          "value": "12",
+          "hint": "集中在 Ortopedia Ana/Meditouch/MASTER FAR/Idea Medicals/PFMS/Medhelper 等"
+        },
+        {
+          "key": "must_act_7d",
+          "label": "7天内必须动作",
+          "value": "4",
+          "hint": "P0 项目逐条收口"
+        },
+        {
+          "key": "outbound_pending_recovery",
+          "label": "外发待回收",
+          "value": "99",
+          "hint": "最后一封为我方发出的客户线程；不能用发送量代替推进"
+        },
+        {
+          "key": "aging_risk",
+          "label": "老化风险",
+          "value": "27",
+          "hint": "客户曾来信、超过30天无回音，需回收结果或淘汰"
+        }
+      ],
+      "table_rows": [
+        {
+          "n": "Ortopedia Ana / Evelyn Martinez · aux.comprasortopediaana@gmail.com",
+          "r": "墨西哥",
+          "e": "12/16 Arthur 补发 SY-EW02、SY-EW02C 资料并报价；12/17—18 双方确认线上会议，12/18 Arthur 确认周二（12/22）北京时间 9:00 并发送会议信息",
+          "s": "经销/视频演示",
+          "p": "P0",
+          "a": "12/22 9:00 线上会议：演示适合行动不便老年人的助行外骨骼，会后记录型号意向、数量与下一步。",
+          "stage": "合作评估",
+          "owner": "孙楠飞",
+          "d": "2026-12-22",
+          "prob": "50%（待确认）"
+        },
+        {
+          "n": "Meditouch / Avraham Cohen、Moshe Druker · avraham@meditouch.co.il",
+          "r": "以色列",
+          "e": "12/13 客户列出首批拟进口系统；12/14 Arthur 回复首单方案；12/17 客户要求提供进口所需资料（PI 含 SKU 与 HS 编码、装箱单、IEC 60601 证书、说明书与技术规格、CE/FDA、EUDAMED），12/18 18:10 Arthur 回复将尽快准备，客户 18:21 回复“Thanks”；之后无新邮件",
+          "s": "订单/进口资料",
+          "p": "P0",
+          "a": "Arthur 本人跟进中：按客户要求准备并按 SKU 整理进口资料。",
+          "stage": "商务/订单",
+          "owner": "孙楠飞",
+          "d": "2026-12-24",
+          "prob": "50%（待确认）"
+        },
+        {
+          "n": "Medhelper / Adrian Turcan · medhelper.md@gmail.com",
+          "r": "摩尔多瓦",
+          "e": "12/04、12/07 客户称收到的备用康复手套缺 M、L 码；12/07、12/08 Arthur 说明装箱顺序与发票不同，M/L 在 1—4 号箱；之后邮件中未见客户回复",
+          "s": "售后/尺码",
+          "p": "P0",
+          "a": "确认客户是否已核对 1—4 号箱；若确缺 M/L，给出补发或更换方案。",
+          "stage": "商务/订单",
+          "owner": "孙楠飞",
+          "d": "2026-12-24",
+          "prob": "50%（待确认）"
+        },
+        {
+          "n": "PFMS / Dorota Kopińska · dk@pfms.com.pl",
+          "r": "波兰（交货乌克兰）",
+          "e": "12/03 紧急询价下肢康复设备，要求 12/28 前交货、问能否直发乌克兰；Arthur 12/03 23:24 最后回复（正文未能读取）；之后无新邮件",
+          "s": "报价/交期",
+          "p": "P0",
+          "a": "核对 12/03 回复是否已回答交期与报价；12/28 交期临近，确认订单与发货状态。",
+          "stage": "需求/报价",
+          "owner": "孙楠飞",
+          "d": "2026-12-24",
+          "prob": "50%（待确认）"
+        },
+        {
+          "n": "Flora Group / Abdalla Rafiq Al Shurafa · procurement3.tech@floragroup.net",
+          "r": "卡塔尔",
+          "e": "客户向 info@ 发 RFQ（POT28921，肩部康复桌面滑板 ×4，多哈）；12/20 09:18 info@ 首封（抄送 arthur@）说明我方不生产该桌面滑板，并介绍 SY-UH01 动态上肢支撑及手部/上肢康复机器人；12/20 12:09 客户回复本次需求必须是该桌面滑板、将另寻供应商，但希望收到 SY-UH01 及手部/上肢康复机器人的目录、技术资料和 CE 证书，供今后需求参考",
+          "s": "RFQ/资料索取",
+          "p": "P1",
+          "a": "客户希望收到 SY-UH01 与手部/上肢康复机器人目录、技术资料及 CE 证书；邮件中尚未见我方回复。",
+          "stage": "线索/需求",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "Moovartes / Sophie Petit · sophie@moovartes.com",
+          "r": "比利时",
+          "e": "12/08 Arthur 报备用手套可按个订、康复手套与数据手套单价；12/15 客户问 SY-HRE12E 与 SY-HRC10 的手套是否相同、为何需指定机型；Arthur 12/15 21:30 已回复（正文未能读取）",
+          "s": "配件/复购",
+          "p": "P1",
+          "a": "12/15 Arthur 已回复客户关于两种手套的问题（回复正文为图片，未能读取文字）；等待客户下单。",
+          "stage": "商务/订单",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "50%（待确认）"
+        },
+        {
+          "n": "MASTER FAR SRL / Bárbara Bustamante · bbustamante@masterfar.com.ar",
+          "r": "阿根廷",
+          "e": "12/09 客户就 2027 新业务部门详询经销价、MOQ、独家、ANMAT 注册与租赁模式；12/10 Arthur 附价目表逐项回复；之后未见客户回信",
+          "s": "经销/独家",
+          "p": "P1",
+          "a": "留意客户对价目表与独家条件的反馈；独家条款须另行批准。",
+          "stage": "合作评估",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "Idea Medicals / Muhammad Khalil · khalil@ideamedicals.com",
+          "r": "巴基斯坦",
+          "e": "12/16 Arthur 回复并推荐 SY-HR08E；客户同日回复原手部康复系统招标已截止，但另有理疗康复项目，索要完整目录与证书，并称有 DRAP 注册团队；12/16 Arthur 发送目录、对比表与证书",
+          "s": "经销/注册",
+          "p": "P1",
+          "a": "等待客户从目录中选定后续项目型号。",
+          "stage": "合作评估",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "Golden Globe International / Bishwa Shakya · shakya.bishwa@gmail.com",
+          "r": "尼泊尔",
+          "e": "12/12 客户希望成为独家经销商，索要独家协议草稿、目录与经销价；12/14 Arthur 说明临床款独家需年度承诺、家用款不给独家，并询问当地注册要求；之后未见回信",
+          "s": "经销/独家",
+          "p": "P1",
+          "a": "等待客户回复首选型号、渠道类型与注册要求。",
+          "stage": "合作评估",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "IME SAS / Equipo de Compras · proveedores@i-me.com.co",
+          "r": "哥伦比亚",
+          "e": "11/06—11/11 围绕哥伦比亚销售证明、授权函与价目表往来；12/11 Arthur 按 WhatsApp 沟通重发 11/11 邮件；之后未见邮件回复",
+          "s": "经销/资料",
+          "p": "P1",
+          "a": "留意邮件或 WhatsApp 反馈。",
+          "stage": "合作评估",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "Sheila · sheilavieira251979@gmail.com",
+          "r": "巴西",
+          "e": "11/29 官网留言咨询助行康复；11/30 info@ 首封；12/15 Arthur 跟进并附助行外骨骼资料，询问个人用户或经销商身份；未见回信",
+          "s": "跟进/资格",
+          "p": "P1",
+          "a": "等待客户回复用途。",
+          "stage": "线索/需求",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "cielo · cielo_gvl04@hotmail.com",
+          "r": "墨西哥",
+          "e": "11/23 info@ 首封；12/17 Arthur 回复客户所需左右手 SY-HRC10 一套的价格，并请确认价格与自行清关；未见回信",
+          "s": "报价/跟进",
+          "p": "P1",
+          "a": "等待客户确认价格与清关。",
+          "stage": "线索/需求",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "greatkhanadan · greatkhanadan@gmail.com",
+          "r": "巴基斯坦",
+          "e": "11/20 info@ 首封；12/17 Arthur 跟进，附家用与临床系列资料，询问偏好产品及个人或经销用途；未见回信",
+          "s": "跟进/资格",
+          "p": "P1",
+          "a": "等待客户回复偏好产品与用途。",
+          "stage": "线索/需求",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "Guillermo S. Paez · guillermosilvapaez@gmail.com",
+          "r": "待核实",
+          "e": "11/15 客户称购买的儿童右手 XS 手套一直未收到；12/11 Arthur 回复致歉，请提供购买渠道、订单号及下单姓名电话以便核查；未见回信",
+          "s": "售后/未收到货",
+          "p": "P1",
+          "a": "等待客户提供订单信息后核查物流。",
+          "stage": "售后",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "Maria Melnikova · maryraspopova@gmail.com",
+          "r": "待核实",
+          "e": "10/28 客户反馈设备单次训练时限及内部电机故障；12/11 Arthur 回复询问购买时间，说明保修期内可维修或更换；未见回信",
+          "s": "售后/故障",
+          "p": "P1",
+          "a": "等待客户提供购买时间以判断保修。",
+          "stage": "售后",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "Scoop / Ebrahim Mousa · technical@scoop-ksa.com",
+          "r": "沙特",
+          "e": "12/11 Arthur 确认在无法按对方要求定制的前提下是否仍来访；12/14 客户表示仍有兴趣、周五见面；12/18 客户已到上海，Arthur 回复改用 WhatsApp 沟通",
+          "s": "来访/OEM",
+          "p": "P1",
+          "a": "定制需求无法满足；来访后续以 Arthur 与客户的沟通结果为准。",
+          "stage": "合作评估",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "FRIMED / Karen Fried · karen.fried@frimed.cl",
+          "r": "智利",
+          "e": "10/22—10/28 经销合作多轮往来（含线上会议）；之后窗口内无新邮件",
+          "s": "经销/渠道",
+          "p": "P1",
+          "a": "回收会议后的采购意向，或标记暂缓。",
+          "stage": "合作评估",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        },
+        {
+          "n": "DMS Qatar · info@dmsqa.com",
+          "r": "卡塔尔",
+          "e": "9/22—9/24 AL NOOR 项目需求多轮往来，9/24 Arthur 最后回复；之后窗口内无新邮件",
+          "s": "项目/报价",
+          "p": "P1",
+          "a": "确认 AL NOOR 项目是否仍在推进，或标记暂缓。",
+          "stage": "线索/需求",
+          "owner": "孙楠飞",
+          "d": "2026-12-31",
+          "prob": "20%（待确认）"
+        }
+      ],
+      "action_queue": [
+        {
+          "title": "Ortopedia Ana · 墨西哥",
+          "priority": "P0",
+          "style": "risk",
+          "summary": "12/18 已确认 12/22（周二）北京时间 9:00 线上会议。",
+          "next": "会前准备助行外骨骼演示；会后记录型号、数量与下一步。"
+        },
+        {
+          "title": "Meditouch · 以色列",
+          "priority": "P0",
+          "style": "feasible",
+          "summary": "12/17 客户要求按 SKU 提供 PI、装箱单、IEC 证书、说明书、CE/FDA、EUDAMED；12/18 18:10 Arthur 回复将尽快准备，客户 18:21 回复“Thanks”。Arthur 本人跟进。",
+          "next": "以 Arthur 的准备进度为准。"
+        },
+        {
+          "title": "Medhelper · 摩尔多瓦",
+          "priority": "P0",
+          "style": "risk",
+          "summary": "备用康复手套 M/L 尺码争议，12/08 Arthur 说明 M/L 在 1—4 号箱后，邮件中未见客户回复。",
+          "next": "确认客户是否核对 1—4 号箱，必要时定补发方案。"
+        },
+        {
+          "title": "PFMS · 波兰/乌克兰",
+          "priority": "P0",
+          "style": "risk",
+          "summary": "12/03 询问 12/28 前能否交货及直发乌克兰；最后回复正文未能读取，之后无新邮件。",
+          "next": "核对 12/03 回复内容，确认交期与发货状态。"
+        },
+        {
+          "title": "Moovartes · 比利时",
+          "priority": "P1",
+          "style": "feasible",
+          "summary": "12/15 客户问 E12E 与 C10 手套是否相同；Arthur 当日已回复。",
+          "next": "等待客户下单。"
+        },
+        {
+          "title": "MASTER FAR · 阿根廷",
+          "priority": "P1",
+          "style": "feasible",
+          "summary": "12/10 已附价目表逐项回复独家、ANMAT 等问题。",
+          "next": "等待客户反馈。"
+        },
+        {
+          "title": "Idea Medicals · 巴基斯坦",
+          "priority": "P1",
+          "style": "feasible",
+          "summary": "原招标已截止；12/16 已发目录与证书，客户另有康复项目。",
+          "next": "等待客户选定型号。"
+        },
+        {
+          "title": "尼泊尔 Golden Globe",
+          "priority": "P1",
+          "style": "feasible",
+          "summary": "12/14 已回复独家条件与注册问题。",
+          "next": "等待客户回复首选型号与注册要求。"
+        },
+        {
+          "title": "售后：Guillermo、Maria",
+          "priority": "P1",
+          "style": "feasible",
+          "summary": "12/11 已分别回复，请客户提供订单信息或购买时间。",
+          "next": "等待客户信息后核查。"
+        },
+        {
+          "title": "Flora Group · 卡塔尔",
+          "priority": "P1",
+          "style": "feasible",
+          "summary": "12/20 12:09 客户表示本次 RFQ 的桌面滑板将另寻供应商，但希望收到 SY-UH01 及手部/上肢康复机器人的目录、技术资料与 CE 证书，供今后需求参考；邮件中尚未见回复。",
+          "next": "准备并发送客户索取的目录、技术资料与 CE 证书。"
+        }
+      ],
+      "management_notes": [
+        {
+          "tag": "收口",
+          "text": "窗口内已发 188 封、外部来信 137 封；99 个客户线程最后一封为我方发出，其中 55 个客户从未回信。需按“已发送—客户回复—下一步—结果”回收。"
+        },
+        {
+          "tag": "聚焦",
+          "text": "12/06—12/20 有新往来的客户线程 37 个，活跃机会集中在 Ortopedia Ana、Meditouch、MASTER FAR、Idea Medicals、Moovartes 等；12/20 新增 Flora Group（卡塔尔）索取目录与 CE 证书。"
+        },
+        {
+          "tag": "首封",
+          "text": "Idea Medicals 与 Lucas Azaro 的 12 月回复中，Arthur 都说明其 info@ 询盘此前被延误；Lucas 一方 12/18 回复“CANCELAR”。首封延误会影响后续转化。"
+        },
+        {
+          "tag": "证据",
+          "text": "Moovartes 12/15、PFMS 12/03 的已发送回复正文无法通过接口读取（Moovartes 回复仅含图片），结论需回原邮箱核对；报价、PI、售后与会议结果应留存版本和最终状态。"
+        },
+        {
+          "tag": "老化",
+          "text": "27 个客户曾来信的线程超过 30 天无回音（如 FRIMED、DMS、UBH、Shimato），需回收结果或标记暂缓。"
+        },
+        {
+          "tag": "口径",
+          "text": "PIU、CARE ZONE、Deaam、KIO MED、AELO GRUP 等已按截至 12/20 的已确认口径处理，不列入 Arthur 待办。"
+        },
+        {
+          "tag": "草稿",
+          "text": "12/20 草稿箱新增 20 封圣诞 B 端问候草稿（09:35—09:37），尚未发送，不计入已发邮件与线程指标。"
+        }
+      ],
+      "email_breakdowns": {
+        "monthly_volume": {
+          "basis": "按邮件日期（UTC+8）所在月份统计；收件 = 外部客户来信（口径同 received），已发 = 已发送文件夹",
+          "months": [
+            {
+              "month": "2026-09（09/20 起）",
+              "received": 14,
+              "sent": 17
+            },
+            {
+              "month": "2026-10",
+              "received": 60,
+              "sent": 65
+            },
+            {
+              "month": "2026-11",
+              "received": 34,
+              "sent": 46
+            },
+            {
+              "month": "2026-12（至 12/20）",
+              "received": 29,
+              "sent": 60
+            }
+          ],
+          "total": {
+            "received": 137,
+            "sent": 188
+          }
+        }
+      }
+    };
     const data = DASH.table_rows;
     const queueData = DASH.action_queue;
     const AS_OF = "2026-12-20";
@@ -1005,6 +1118,25 @@
       return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh"));
     }
 
+
+    function renderVolume() {
+      const volume = DASH.email_breakdowns && DASH.email_breakdowns.monthly_volume;
+      const bars = document.querySelector("#volume-bars");
+      const totalEl = document.querySelector("#volume-total");
+      if (!volume || !bars || !totalEl) return;
+      const months = volume.months || [];
+      const max = Math.max(1, ...months.flatMap((item) => [item.received, item.sent]));
+      bars.innerHTML = months.map((item) => `
+        <div class="volume-row">
+          <div class="volume-month">${esc(item.month)}</div>
+          <div class="volume-pair">
+            <div class="volume-bar"><span>收件</span><span class="track"><i style="width:${(item.received / max) * 100}%"></i></span><b>${item.received}</b></div>
+            <div class="volume-bar"><span>已发</span><span class="track"><i class="sent" style="width:${(item.sent / max) * 100}%"></i></span><b>${item.sent}</b></div>
+          </div>
+        </div>`).join("");
+      const total = volume.total || {};
+      totalEl.textContent = "合计 收件 " + total.received + "｜已发 " + total.sent;
+    }
     function renderOverview() {
       const p0 = data.filter((row) => row.p === "P0").length;
       const p1 = data.filter((row) => row.p === "P1").length;
@@ -1054,7 +1186,7 @@
 
     function renderQueue() {
       const done = new Set(loadDone());
-      document.querySelector("#done-count").textContent = "已勾 " + done.size + "/9";
+      document.querySelector("#done-count").textContent = "已勾 " + done.size + "/" + queueData.length;
       document.querySelector("#queue").innerHTML = queueData.map((item, index) => {
         const id = "q" + index;
         const checked = done.has(id) ? " checked" : "";
@@ -1136,6 +1268,7 @@
     fillSelect(stageSelect, "全部阶段", [...new Set(data.map((row) => row.stage))]);
     fillSelect(regionSelect, "全部地区", [...new Set(data.map((row) => row.r))]);
     renderOverview();
+    renderVolume();
     renderQueue();
     render();
 
