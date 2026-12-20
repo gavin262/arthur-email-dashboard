@@ -224,7 +224,8 @@
     }
     .mcard.highlight { outline: 2px solid var(--blue); }
     .mhead { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+    .pills .pill, .pills .due { align-self: center; height: auto; }
     .mcard p { margin: 6px 0 0; color: #4b5565; font-size: 13px; }
     .queue { display: grid; gap: 10px; }
     .item {
@@ -1095,6 +1096,8 @@
       stage = "all";
       region = "all";
       highlight = "";
+      sortKey = "";
+      sortDir = 1;
       search.value = "";
       stageSelect.value = "all";
       regionSelect.value = "all";
